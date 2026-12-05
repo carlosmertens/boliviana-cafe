@@ -16,15 +16,15 @@ const icons = {
 } as const;
 
 const iconColors = {
-  pink: "text-boliviana-pink",
-  navy: "text-boliviana-navy",
-  purple: "text-boliviana-purple",
+  chili: "text-boliviana-chili",
+  ink: "text-boliviana-ink",
+  forest: "text-boliviana-forest",
 } as const;
 
 const underlineColors = {
-  pink: "decoration-boliviana-pink",
-  navy: "decoration-boliviana-navy",
-  purple: "decoration-boliviana-purple",
+  chili: "decoration-boliviana-chili",
+  ink: "decoration-boliviana-ink",
+  forest: "decoration-boliviana-forest",
 } as const;
 
 const brandById = Object.fromEntries(partnerBrands.map((b) => [b.id, b]));
@@ -44,7 +44,7 @@ function GalleryPhotoCard({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${photo.alt[locale]} — ${t("viewOnInstagram")}`}
-      className="rounded-control focus-visible:outline-boliviana-pink mb-4 block break-inside-avoid overflow-hidden outline-offset-2 focus-visible:outline-2"
+      className="rounded-control focus-visible:outline-boliviana-chili mb-4 block break-inside-avoid overflow-hidden outline-offset-2 focus-visible:outline-2"
     >
       <Image
         src={photo.src}
@@ -73,7 +73,7 @@ function GallerySectionBlock({ section }: { section: GallerySection }) {
         />
         <h2
           id={`gallery-${section.id}`}
-          className={`font-script decoration-3 underline-offset-4 ${underlineColors[color]} text-boliviana-navy text-3xl font-semibold underline`}
+          className={`font-script decoration-3 underline-offset-4 ${underlineColors[color]} text-boliviana-ink text-3xl font-semibold underline`}
         >
           {t("name")}
         </h2>
@@ -98,10 +98,10 @@ export function GalleryGrid() {
       className="hero-tint flex flex-1 flex-col items-center rounded-t-[3rem] px-6 py-24 shadow-[0_12px_30px_-18px_rgba(28,21,82,0.3)] sm:rounded-t-[4rem] sm:px-10"
     >
       <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
-        <h1 className="text-boliviana-navy text-4xl font-semibold sm:text-5xl">
+        <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">
           {t("title")}
         </h1>
-        <p className="text-boliviana-navy/80 max-w-xl text-lg text-balance">
+        <p className="text-boliviana-ink/80 max-w-xl text-lg text-balance">
           {t("intro")}
         </p>
       </div>
@@ -111,7 +111,7 @@ export function GalleryGrid() {
         className="textile-stripe my-10 h-1.5 w-24 rounded-full"
       />
 
-      <div className="divide-boliviana-navy/10 w-full max-w-4xl divide-y">
+      <div className="divide-boliviana-ink/10 w-full max-w-4xl divide-y">
         {gallerySections.map((section) => (
           <GallerySectionBlock key={section.id} section={section} />
         ))}

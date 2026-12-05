@@ -51,18 +51,18 @@ export function SelectMenu({
         className={
           hideLabel
             ? "sr-only"
-            : "text-boliviana-navy mb-2 block text-sm/6 font-medium"
+            : "text-boliviana-ink mb-2 block text-sm/6 font-medium"
         }
       >
         {label}
       </label>
       <Select value={selected.id} onValueChange={(id) => id && onChange(id)}>
-        <SelectTrigger className="text-boliviana-navy focus-visible:ring-boliviana-pink/50 focus-visible:border-boliviana-pink w-full bg-white">
+        <SelectTrigger className="text-boliviana-ink focus-visible:ring-boliviana-chili/50 focus-visible:border-boliviana-chili w-full bg-white">
           <SelectValue>
             {icon && (
               <span
                 aria-hidden="true"
-                className="text-boliviana-navy/60 flex shrink-0"
+                className="text-boliviana-ink/60 flex shrink-0"
               >
                 {icon}
               </span>
@@ -72,7 +72,7 @@ export function SelectMenu({
               <img
                 alt=""
                 src={selected.avatar}
-                className="bg-boliviana-cream size-5 shrink-0 rounded-full"
+                className="bg-boliviana-salt size-5 shrink-0 rounded-full"
               />
             )}
             <span className="truncate">{selected.label}</span>
@@ -83,7 +83,7 @@ export function SelectMenu({
             <SelectItem
               key={option.id}
               value={option.id}
-              className="data-[highlighted]:bg-boliviana-pink/10 data-selected:bg-boliviana-pink/10"
+              className="data-[highlighted]:bg-boliviana-chili/10 data-selected:bg-boliviana-chili/10"
             >
               {option.avatar && (
                 // eslint-disable-next-line @next/next/no-img-element

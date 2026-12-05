@@ -10,7 +10,7 @@
 export interface PartnerBrand {
   id: "dieSeeleBoliviens" | "carayaCoffee" | "miskisimi";
   /** Maps to the boliviana-{color} design token used for this brand's accent. */
-  color: "pink" | "navy" | "purple";
+  color: "chili" | "ink" | "forest";
   external: {
     instagramHandle: string;
     instagramUrl: string;
@@ -29,7 +29,7 @@ export interface PartnerBrand {
 export const partnerBrands: PartnerBrand[] = [
   {
     id: "carayaCoffee",
-    color: "navy",
+    color: "ink",
     external: {
       instagramHandle: "@caraya_coffee",
       instagramUrl: "https://www.instagram.com/caraya_coffee/",
@@ -45,7 +45,7 @@ export const partnerBrands: PartnerBrand[] = [
   },
   {
     id: "dieSeeleBoliviens",
-    color: "pink",
+    color: "chili",
     external: {
       instagramHandle: "@die_seele_boliviens",
       instagramUrl: "https://www.instagram.com/die_seele_boliviens",
@@ -54,7 +54,7 @@ export const partnerBrands: PartnerBrand[] = [
   },
   {
     id: "miskisimi",
-    color: "purple",
+    color: "forest",
     external: {
       instagramHandle: "@miskisimi_imports",
       instagramUrl: "https://www.instagram.com/miskisimi_imports/",

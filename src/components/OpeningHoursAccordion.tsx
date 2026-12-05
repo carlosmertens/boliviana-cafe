@@ -55,7 +55,7 @@ export function OpeningHoursList({
 
         return (
           <div key={group.days.join(",")} className="flex gap-4">
-            <span className="w-16 shrink-0">{label}</span>
+            <span className="w-20 shrink-0">{label}</span>
             <span>
               {group.open && group.close
                 ? `${group.open}–${group.close}`
@@ -81,16 +81,16 @@ export function OpeningHoursAccordion() {
       <CollapsibleTrigger className="group rounded-control flex items-center gap-2 outline-offset-2 focus-visible:outline-2 focus-visible:outline-white">
         <span
           aria-hidden="true"
-          className={`size-2 rounded-full ${isOpen ? "bg-boliviana-yellow" : "bg-boliviana-cream/30"}`}
+          className={`size-2 rounded-full ${isOpen ? "bg-boliviana-gold" : "bg-boliviana-salt/30"}`}
         />
         <span>{isOpen ? t("openNow") : t("closedNow")}</span>
         <ChevronsUpDown
           aria-hidden="true"
-          className="text-boliviana-cream/60 size-4"
+          className="text-boliviana-salt/60 size-4"
         />
       </CollapsibleTrigger>
 
-      <CollapsibleContent className="text-boliviana-cream/70 mt-2 h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0">
+      <CollapsibleContent className="text-boliviana-salt/70 mt-2 h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0">
         <OpeningHoursList />
       </CollapsibleContent>
     </Collapsible>

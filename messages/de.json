@@ -98,5 +98,15 @@
   "impressum": {
     "title": "Impressum",
     "intro": "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)."
+  },
+  "home": {
+    "eyebrow": "Winsstraße 17, Berlin",
+    "menuCta": "Speisekarte ansehen",
+    "threeTitle": "Drei Marken, ein Tisch",
+    "eventsTitle": "Demnächst",
+    "allEvents": "Alle Veranstaltungen",
+    "visitTitle": "Komm vorbei",
+    "directions": "Route in Google Maps",
+    "storefrontAlt": "Der Eingang von Boliviana mit dem Neon-Schriftzug"
   }
 }
