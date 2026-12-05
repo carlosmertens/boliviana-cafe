@@ -108,7 +108,13 @@ function MenuCategoryBlock({ category }: { category: MenuCategory }) {
   );
 }
 
-function MenuSectionBlock({ section }: { section: MenuSection }) {
+function MenuSectionBlock({
+  section,
+  first,
+}: {
+  section: MenuSection;
+  first: boolean;
+}) {
   const locale = useLocale() as Locale;
   const t = useTranslations(`about.brands.${section.id}`);
   const photo = gallerySections
@@ -131,6 +137,8 @@ function MenuSectionBlock({ section }: { section: MenuSection }) {
               src={photo.src}
               alt={photo.alt[locale]}
               fill
+              loading={first ? "eager" : "lazy"}
+              fetchPriority={first ? "high" : "auto"}
               sizes="(min-width: 1024px) 352px, 100vw"
               // miskisimi photos have Instagram's carousel arrows baked in.
               className={`object-cover ${section.id === "miskisimi" ? "scale-125" : ""}`}
@@ -175,8 +183,12 @@ export function MenuBrands() {
 
       <BrandJumpBar label={t("title")} />
 
-      {menuSections.map((section) => (
-        <MenuSectionBlock key={section.id} section={section} />
+      {menuSections.map((section, index) => (
+        <MenuSectionBlock
+          key={section.id}
+          section={section}
+          first={index === 0}
+        />
       ))}
     </main>
   );

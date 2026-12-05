@@ -14,7 +14,14 @@ const wrap = "mx-auto max-w-7xl px-6 sm:px-10";
 const ring =
   "rounded-control focus-visible:outline-boliviana-forest outline-offset-4 focus-visible:outline-2";
 
-function GalleryPhotoCard({ photo }: { photo: GalleryPhoto }) {
+function GalleryPhotoCard({
+  photo,
+  eager,
+}: {
+  photo: GalleryPhoto;
+  /** For the photos visible on load: lazy loading would delay them. */
+  eager: boolean;
+}) {
   const t = useTranslations("gallery");
   const locale = useLocale() as Locale;
 
@@ -32,6 +39,8 @@ function GalleryPhotoCard({ photo }: { photo: GalleryPhoto }) {
           alt={photo.alt[locale]}
           width={photo.width}
           height={photo.height}
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
           className="h-auto w-full transition-transform duration-300 hover:scale-105 motion-reduce:transition-none"
         />
@@ -40,7 +49,13 @@ function GalleryPhotoCard({ photo }: { photo: GalleryPhoto }) {
   );
 }
 
-function GallerySectionBlock({ section }: { section: GallerySection }) {
+function GallerySectionBlock({
+  section,
+  first,
+}: {
+  section: GallerySection;
+  first: boolean;
+}) {
   const t = useTranslations(`about.brands.${section.id}`);
   const brand = partnerBrands.find((b) => b.id === section.id)!;
 
@@ -79,8 +94,16 @@ function GallerySectionBlock({ section }: { section: GallerySection }) {
         </div>
 
         <ul className="mt-8 columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
-          {section.photos.map((photo) => (
-            <GalleryPhotoCard key={photo.id} photo={photo} />
+          {section.photos.map((photo, index) => (
+            <GalleryPhotoCard
+              key={photo.id}
+              photo={photo}
+              // The tops of both phone columns (CSS columns fill downwards).
+              eager={
+                first &&
+                (index === 0 || index === Math.ceil(section.photos.length / 2))
+              }
+            />
           ))}
         </ul>
       </div>
@@ -105,8 +128,12 @@ export function GalleryGrid() {
 
       <BrandJumpBar label={t("title")} />
 
-      {gallerySections.map((section) => (
-        <GallerySectionBlock key={section.id} section={section} />
+      {gallerySections.map((section, index) => (
+        <GallerySectionBlock
+          key={section.id}
+          section={section}
+          first={index === 0}
+        />
       ))}
     </main>
   );
