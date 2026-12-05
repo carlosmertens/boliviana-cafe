@@ -1,235 +1,185 @@
-import { MapPin, Clock, Phone, Mail, Star, Sun, Moon } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { brandLook } from "@/components/HomeSections";
+import { OpeningHoursList } from "@/components/OpeningHoursAccordion";
 import { partnerBrands, type PartnerBrand } from "@/lib/brands";
 import { siteConfig } from "@/lib/site";
-import { OpeningHoursList } from "@/components/OpeningHoursAccordion";
 
-const brandById = Object.fromEntries(partnerBrands.map((b) => [b.id, b]));
-
-const icons = {
-  dieSeeleBoliviens: Star,
-  carayaCoffee: Sun,
-  miskisimi: Moon,
-} as const;
-
-const iconColors = {
-  chili: "text-boliviana-chili",
-  ink: "text-boliviana-ink",
-  forest: "text-boliviana-forest",
-} as const;
-
-const underlineColors = {
-  chili: "decoration-boliviana-chili",
-  ink: "decoration-boliviana-ink",
-  forest: "decoration-boliviana-forest",
-} as const;
-
+const wrap = "mx-auto max-w-7xl px-6 sm:px-10";
 const linkClass =
-  "text-boliviana-ink focus-visible:outline-boliviana-forest rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2";
+  "rounded-control focus-visible:outline-boliviana-forest font-semibold underline underline-offset-4 outline-offset-4 focus-visible:outline-2";
 
-function ContactRow({
-  icon: Icon,
-  children,
-}: {
-  icon: typeof MapPin;
-  children: ReactNode;
-}) {
-  return (
-    <div className="flex items-start gap-3">
-      <Icon
-        aria-hidden="true"
-        className="text-boliviana-chili mt-0.5 size-5 shrink-0"
-      />
-      <div className="text-boliviana-ink/90">{children}</div>
-    </div>
-  );
-}
+/** Opens in a new tab only for web links, not tel: or mailto:. */
+const external = (href: string) =>
+  href.startsWith("http")
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
 
-/** Primary "get in touch" card for the café itself (Boliviana, formerly Die Seele Boliviens — same transferred accounts). */
-function PrimaryContact() {
+/** The café's own channels (transferred from Die Seele Boliviens), each a full-width tap target. */
+function Channels() {
   const t = useTranslations("contact");
-  const tHours = useTranslations("hours");
-  const whatsappHref = `https://wa.me/${siteConfig.phone.href.replace("+", "")}`;
+  const instagram = partnerBrands.find(
+    (b) => b.id === "dieSeeleBoliviens",
+  )!.external;
+
+  const channels = [
+    {
+      label: t("call"),
+      value: siteConfig.phone.display,
+      href: `tel:${siteConfig.phone.href}`,
+      Icon: Phone,
+    },
+    {
+      label: "WhatsApp",
+      value: siteConfig.phone.display,
+      href: `https://wa.me/${siteConfig.phone.href.replace("+", "")}`,
+      Icon: MessageCircle,
+    },
+    {
+      label: t("email"),
+      value: siteConfig.email,
+      href: `mailto:${siteConfig.email}`,
+      Icon: Mail,
+    },
+    {
+      label: "Instagram",
+      value: instagram.instagramHandle,
+      href: instagram.instagramUrl,
+      Icon: ArrowUpRight,
+    },
+    {
+      label: "Facebook",
+      value: siteConfig.name,
+      href: siteConfig.facebookUrl,
+      Icon: ArrowUpRight,
+    },
+  ];
 
   return (
-    <div className="flex w-full max-w-xl flex-col gap-4">
-      <ContactRow icon={MapPin}>
-        <a
-          href={siteConfig.mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={linkClass}
-        >
-          {siteConfig.address.streetAddress}, {siteConfig.address.postalCode}{" "}
-          {siteConfig.address.addressLocality}
-        </a>
-      </ContactRow>
-
-      <ContactRow icon={Clock}>
-        <p className="font-medium">{tHours("title")}</p>
-        <OpeningHoursList className="text-boliviana-ink/70 mt-1 space-y-0.5 text-sm" />
-      </ContactRow>
-
-      <ContactRow icon={Phone}>
-        <a href={`tel:${siteConfig.phone.href}`} className={linkClass}>
-          {t("call")}
-        </a>
-        <span className="text-boliviana-ink/40 mx-2">·</span>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={linkClass}
-        >
-          WhatsApp
-        </a>
-        <p className="text-boliviana-ink/60 mt-0.5 text-sm">
-          {siteConfig.phone.display}
-        </p>
-      </ContactRow>
-
-      <ContactRow icon={Mail}>
-        <a href={`mailto:${siteConfig.email}`} className={linkClass}>
-          {siteConfig.email}
-        </a>
-      </ContactRow>
-
-      <div className="flex items-center gap-1 pl-8 text-sm">
-        <a
-          href={brandById.dieSeeleBoliviens.external.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={linkClass}
-        >
-          Instagram
-        </a>
-        <span className="text-boliviana-ink/40 mx-2">·</span>
-        <a
-          href={siteConfig.facebookUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={linkClass}
-        >
-          Facebook
-        </a>
-      </div>
-    </div>
-  );
-}
-
-function BrandContactChapter({ brand }: { brand: PartnerBrand }) {
-  const t = useTranslations(`about.brands.${brand.id}`);
-  const Icon = icons[brand.id];
-
-  return (
-    <div className="flex flex-col items-start gap-3 py-8 sm:flex-row sm:gap-6">
-      <Icon
-        aria-hidden="true"
-        className={`size-8 shrink-0 ${iconColors[brand.color]}`}
-      />
-      <div className="flex-1">
-        <h3
-          className={`font-script decoration-3 underline-offset-4 ${underlineColors[brand.color]} text-boliviana-ink text-3xl font-semibold underline`}
-        >
-          {t("name")}
-        </h3>
-        <p className="text-boliviana-ink/80 mt-1 max-w-xl">{t("blurb")}</p>
-
-        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-          {brand.external.email && (
-            <>
-              <a href={`mailto:${brand.external.email}`} className={linkClass}>
-                {brand.external.email}
-              </a>
-              <span className="text-boliviana-ink/40">·</span>
-            </>
-          )}
-          {brand.external.phone && (
-            <>
-              <a
-                href={`tel:${brand.external.phone.href}`}
-                className={linkClass}
-              >
-                {brand.external.phone.display}
-              </a>
-              <span className="text-boliviana-ink/40">·</span>
-            </>
-          )}
+    <ul className="divide-boliviana-ink/15 border-boliviana-ink/15 divide-y border-y">
+      {channels.map(({ label, value, href, Icon }) => (
+        <li key={label}>
           <a
-            href={brand.external.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
+            href={href}
+            {...external(href)}
+            className="group focus-visible:outline-boliviana-forest hover:bg-boliviana-ink/5 flex items-center justify-between gap-4 px-2 py-5 -outline-offset-2 focus-visible:outline-2"
           >
-            Instagram
+            <span className="min-w-0">
+              <span className="font-display block text-2xl font-bold">
+                {label}
+              </span>
+              <span className="text-boliviana-ink/70 block break-words">
+                {value}
+              </span>
+            </span>
+            <span className="bg-boliviana-forest text-boliviana-salt group-hover:bg-boliviana-gold group-hover:text-boliviana-ink flex size-11 shrink-0 items-center justify-center rounded-full">
+              <Icon aria-hidden="true" className="size-5" />
+            </span>
           </a>
-          {brand.external.facebookUrl && (
-            <>
-              <span className="text-boliviana-ink/40">·</span>
-              <a
-                href={brand.external.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={linkClass}
-              >
-                Facebook
-              </a>
-            </>
-          )}
-        </div>
-      </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Address, hours and directions. A link to Maps, no embed, so nothing contacts Google on load. */
+function Visit() {
+  const tHome = useTranslations("home");
+  const tHours = useTranslations("hours");
+
+  return (
+    <div className="bg-boliviana-gold rounded-3xl p-8 sm:p-10">
+      <h2 className="font-display text-3xl font-bold tracking-tight">
+        {tHome("visitTitle")}
+      </h2>
+      <address className="mt-4 text-xl not-italic">
+        {siteConfig.address.streetAddress}
+        <br />
+        {siteConfig.address.postalCode} {siteConfig.address.addressLocality}
+      </address>
+      <h3 className="mt-8 font-semibold">{tHours("title")}</h3>
+      <OpeningHoursList className="mt-2 space-y-1" />
+      <a
+        href={siteConfig.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="rounded-control bg-boliviana-ink text-boliviana-salt hover:bg-boliviana-forest focus-visible:outline-boliviana-ink mt-8 inline-block px-6 py-3.5 font-semibold outline-offset-4 focus-visible:outline-2"
+      >
+        {tHome("directions")}
+      </a>
     </div>
   );
 }
 
-/** Contact page content: the café's own primary contact details, then brand-specific channels for Caraya Coffee and Miskisimi (Die Seele Boliviens' own accounts are Boliviana's own, already shown above). */
+function BrandCard({ brand }: { brand: PartnerBrand }) {
+  const t = useTranslations(`about.brands.${brand.id}`);
+  const { email, phone, instagramUrl, facebookUrl } = brand.external;
+  const links = [
+    email && [`mailto:${email}`, email],
+    phone && [`tel:${phone.href}`, phone.display],
+    [instagramUrl, "Instagram"],
+    facebookUrl && [facebookUrl, "Facebook"],
+  ].filter(Boolean) as [string, string][];
+
+  return (
+    <li className="border-boliviana-ink/15 flex flex-col rounded-3xl border bg-white p-8">
+      <span
+        aria-hidden="true"
+        className={`mb-4 block h-1.5 w-16 rounded-full ${brandLook[brand.id].tone}`}
+      />
+      <h3 className="font-display text-2xl font-bold">{t("name")}</h3>
+      <p className="text-boliviana-ink/80 mt-2 mb-6">{t("blurb")}</p>
+      <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {links.map(([href, label]) => (
+          <li key={href}>
+            <a href={href} {...external(href)} className={linkClass}>
+              {label}
+              <span className="sr-only">: {t("name")}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+/** Contact page: the café's own channels and address, then Caraya's and MiskiSimi's. */
 export function ContactDetails() {
   const t = useTranslations("contact");
-  const brandsToContact = partnerBrands.filter(
-    (brand) => brand.id !== "dieSeeleBoliviens",
-  );
 
   return (
-    <main
-      id="main-content"
-      className="hero-tint flex flex-1 flex-col items-center px-6 py-24 sm:px-10"
-    >
-      <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
-        <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">
-          {t("title")}
-        </h1>
-        <p className="text-boliviana-ink/80 max-w-xl text-lg text-balance">
-          {t("intro")}
-        </p>
+    <main id="main-content" className="flex-1">
+      <header className="bg-boliviana-forest text-boliviana-salt">
+        <div className={`${wrap} py-14 sm:py-20`}>
+          <h1 className="font-display text-5xl leading-[0.98] font-bold tracking-tight sm:text-7xl">
+            {t("title")}
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-balance">{t("intro")}</p>
+        </div>
+      </header>
+
+      <div
+        className={`${wrap} grid items-start gap-10 py-12 sm:py-20 lg:grid-cols-[1.3fr_1fr] lg:gap-16`}
+      >
+        <Channels />
+        <Visit />
       </div>
 
-      <div
-        aria-hidden="true"
-        className="textile-stripe my-10 h-1.5 w-24 rounded-full"
-      />
-
-      <PrimaryContact />
-
-      <div
-        aria-hidden="true"
-        className="textile-stripe my-10 h-1.5 w-24 rounded-full"
-      />
-
-      <div className="flex max-w-2xl flex-col items-center gap-2 text-center">
-        <h2 className="text-boliviana-ink text-2xl font-semibold">
+      <section className={`${wrap} pb-16 sm:pb-24`}>
+        <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-5xl">
           {t("brandsHeading")}
         </h2>
-        <p className="text-boliviana-ink/70 max-w-xl text-balance">
+        <p className="text-boliviana-ink/80 mt-4 max-w-2xl text-lg">
           {t("brandsIntro")}
         </p>
-      </div>
-
-      <div className="divide-boliviana-ink/10 w-full max-w-3xl divide-y">
-        {brandsToContact.map((brand) => (
-          <BrandContactChapter key={brand.id} brand={brand} />
-        ))}
-      </div>
+        <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          {partnerBrands
+            .filter((brand) => brand.id !== "dieSeeleBoliviens")
+            .map((brand) => (
+              <BrandCard key={brand.id} brand={brand} />
+            ))}
+        </ul>
+      </section>
     </main>
   );
 }
