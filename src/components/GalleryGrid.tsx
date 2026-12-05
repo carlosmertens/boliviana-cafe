@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { Star, Sun, Moon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { BrandJumpBar } from "@/components/BrandJumpBar";
+import { brandLook } from "@/components/HomeSections";
 import type { Locale } from "@/i18n/routing";
 import { partnerBrands } from "@/lib/brands";
 import {
@@ -9,118 +10,104 @@ import {
   type GallerySection,
 } from "@/lib/gallery";
 
-const icons = {
-  dieSeeleBoliviens: Star,
-  carayaCoffee: Sun,
-  miskisimi: Moon,
-} as const;
+const wrap = "mx-auto max-w-7xl px-6 sm:px-10";
+const ring =
+  "rounded-control focus-visible:outline-boliviana-forest outline-offset-4 focus-visible:outline-2";
 
-const iconColors = {
-  chili: "text-boliviana-chili",
-  ink: "text-boliviana-ink",
-  forest: "text-boliviana-forest",
-} as const;
-
-const underlineColors = {
-  chili: "decoration-boliviana-chili",
-  ink: "decoration-boliviana-ink",
-  forest: "decoration-boliviana-forest",
-} as const;
-
-const brandById = Object.fromEntries(partnerBrands.map((b) => [b.id, b]));
-
-function GalleryPhotoCard({
-  photo,
-  locale,
-}: {
-  photo: GalleryPhoto;
-  locale: Locale;
-}) {
+function GalleryPhotoCard({ photo }: { photo: GalleryPhoto }) {
   const t = useTranslations("gallery");
+  const locale = useLocale() as Locale;
 
   return (
-    <a
-      href={photo.instagramUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${photo.alt[locale]} — ${t("viewOnInstagram")}`}
-      className="rounded-control focus-visible:outline-boliviana-forest mb-4 block break-inside-avoid overflow-hidden outline-offset-2 focus-visible:outline-2"
-    >
-      <Image
-        src={photo.src}
-        alt={photo.alt[locale]}
-        width={photo.width}
-        height={photo.height}
-        sizes="(min-width: 768px) 33vw, 50vw"
-        className="rounded-control h-auto w-full hover:opacity-90"
-      />
-    </a>
+    <li className="mb-3 break-inside-avoid sm:mb-4">
+      <a
+        href={photo.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${photo.alt[locale]} — ${t("viewOnInstagram")}`}
+        className="focus-visible:outline-boliviana-forest block overflow-hidden rounded-2xl outline-offset-2 focus-visible:outline-2"
+      >
+        <Image
+          src={photo.src}
+          alt={photo.alt[locale]}
+          width={photo.width}
+          height={photo.height}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          className="h-auto w-full transition-transform duration-300 hover:scale-105 motion-reduce:transition-none"
+        />
+      </a>
+    </li>
   );
 }
 
 function GallerySectionBlock({ section }: { section: GallerySection }) {
-  const locale = useLocale() as Locale;
   const t = useTranslations(`about.brands.${section.id}`);
-  const Icon = icons[section.id];
-  const color = brandById[section.id].color;
+  const brand = partnerBrands.find((b) => b.id === section.id)!;
 
   return (
-    <section aria-labelledby={`gallery-${section.id}`} className="py-10">
-      <div className="flex items-center gap-3">
-        <Icon
-          aria-hidden="true"
-          className={`size-8 shrink-0 ${iconColors[color]}`}
-        />
-        <h2
-          id={`gallery-${section.id}`}
-          className={`font-script decoration-3 underline-offset-4 ${underlineColors[color]} text-boliviana-ink text-3xl font-semibold underline`}
-        >
-          {t("name")}
-        </h2>
-      </div>
+    <section
+      id={section.id}
+      aria-labelledby={`gallery-${section.id}`}
+      className="scroll-mt-16"
+    >
+      <div className={`${wrap} pt-12 pb-4 sm:pt-16`}>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            {/* The brand colour, as an accent only. */}
+            <span
+              aria-hidden="true"
+              className={`mb-4 block h-1.5 w-16 rounded-full ${brandLook[section.id].tone}`}
+            />
+            <p className="text-boliviana-ink/70 font-semibold">
+              {t("chapterLabel")}
+            </p>
+            <h2
+              id={`gallery-${section.id}`}
+              className="font-display text-3xl font-bold tracking-tight sm:text-5xl"
+            >
+              {t("name")}
+            </h2>
+          </div>
+          <a
+            href={brand.external.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${ring} font-semibold underline underline-offset-4`}
+          >
+            {brand.external.instagramHandle}
+          </a>
+        </div>
 
-      <div className="mt-6 columns-2 gap-4 sm:columns-3">
-        {section.photos.map((photo) => (
-          <GalleryPhotoCard key={photo.id} photo={photo} locale={locale} />
-        ))}
+        <ul className="mt-8 columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4">
+          {section.photos.map((photo) => (
+            <GalleryPhotoCard key={photo.id} photo={photo} />
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-/** Gallery page content: shared intro, then curated Instagram photos grouped by partner brand (coffee → food → wine), mirroring the About/Menu/Contact page pattern. */
+/** Gallery page: curated Instagram photos per partner brand (coffee → food → wine). */
 export function GalleryGrid() {
   const t = useTranslations("gallery");
 
   return (
-    <main
-      id="main-content"
-      className="hero-tint flex flex-1 flex-col items-center px-6 py-24 sm:px-10"
-    >
-      <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
-        <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">
-          {t("title")}
-        </h1>
-        <p className="text-boliviana-ink/80 max-w-xl text-lg text-balance">
-          {t("intro")}
-        </p>
-      </div>
+    <main id="main-content" className="flex-1">
+      <header className="bg-boliviana-forest text-boliviana-salt">
+        <div className={`${wrap} py-14 sm:py-20`}>
+          <h1 className="font-display text-5xl leading-[0.98] font-bold tracking-tight sm:text-7xl">
+            {t("title")}
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-balance">{t("intro")}</p>
+        </div>
+      </header>
 
-      <div
-        aria-hidden="true"
-        className="textile-stripe my-10 h-1.5 w-24 rounded-full"
-      />
+      <BrandJumpBar label={t("title")} />
 
-      <div className="divide-boliviana-ink/10 w-full max-w-4xl divide-y">
-        {gallerySections.map((section) => (
-          <GallerySectionBlock key={section.id} section={section} />
-        ))}
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="textile-stripe mt-10 h-1.5 w-24 rounded-full"
-      />
+      {gallerySections.map((section) => (
+        <GallerySectionBlock key={section.id} section={section} />
+      ))}
     </main>
   );
 }
