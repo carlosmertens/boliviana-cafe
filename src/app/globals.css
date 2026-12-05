@@ -21,18 +21,15 @@
 }
 
 /*
- * Project rule: every interactive element's keyboard-focus ring uses
- * boliviana-chili (`focus-visible:outline-boliviana-chili`), regardless of
- * that element's own color, so focus is a single consistent signal
- * across the site. This is separate from internal component states like
- * a dropdown's hovered/active option highlight, which can use another
- * brand color (e.g. purple) when needed for contrast against the page
- * background (see SelectMenu's option highlight). The focus ring itself
- * can also switch color when pink fails WCAG's 3:1 non-text contrast
- * minimum against a specific background — e.g. AnnouncementBanner's
- * dismiss button uses purple because pink-on-yellow only measures ~3.3:1
- * (barely passing) versus purple's ~7.3:1.
+ * Project rule: keyboard-focus rings are forest on light surfaces, gold on
+ * forest, ink on gold and white on the footer. Check contrast (3:1 minimum)
+ * before using anything else.
  */
+
+/* Keeps keyboard focus and anchors clear of the sticky header. */
+html {
+  scroll-padding-top: 5rem;
+}
 
 body {
   background: var(--color-boliviana-salt);
@@ -40,15 +37,9 @@ body {
 }
 
 /*
- * Crossed-diagonal wash for every page except the homepage (which keeps its
- * own solid bg-boliviana-chili hero) — paired with rounded-t-[3rem] and a
- * soft shadow on that page's <main> to echo the homepage hero's curvy shape
- * without repainting the page a solid color. Two layered diagonals: navy
- * (top-left) to pink (bottom-right), and pink (top-right) to navy
- * (bottom-left), each faded to transparent at the midpoint rather than
- * mixed into opaque cream — layering them (not averaging) is what gives all
- * four corners their own tint with a clear, untinted cream cross through
- * the middle, instead of collapsing into a single left-to-right blend.
+ * Crossed-diagonal wash for every page except the homepage. Layering the two
+ * gradients (not averaging them) tints all four corners and leaves a clear
+ * cross through the middle.
  */
 .hero-tint {
   background-color: var(--color-boliviana-salt);

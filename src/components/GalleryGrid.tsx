@@ -44,7 +44,7 @@ function GalleryPhotoCard({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${photo.alt[locale]} — ${t("viewOnInstagram")}`}
-      className="rounded-control focus-visible:outline-boliviana-chili mb-4 block break-inside-avoid overflow-hidden outline-offset-2 focus-visible:outline-2"
+      className="rounded-control focus-visible:outline-boliviana-forest mb-4 block break-inside-avoid overflow-hidden outline-offset-2 focus-visible:outline-2"
     >
       <Image
         src={photo.src}
@@ -95,7 +95,7 @@ export function GalleryGrid() {
   return (
     <main
       id="main-content"
-      className="hero-tint flex flex-1 flex-col items-center rounded-t-[3rem] px-6 py-24 shadow-[0_12px_30px_-18px_rgba(28,21,82,0.3)] sm:rounded-t-[4rem] sm:px-10"
+      className="hero-tint flex flex-1 flex-col items-center px-6 py-24 sm:px-10"
     >
       <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
         <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">

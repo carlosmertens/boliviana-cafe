@@ -41,7 +41,7 @@ function EventRow({ event }: { event: CafeEvent }) {
             href={event.learnMoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-boliviana-ink/70 hover:text-boliviana-ink focus-visible:outline-boliviana-chili rounded-control mt-1 inline-block text-sm underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
+            className="text-boliviana-ink/70 hover:text-boliviana-ink focus-visible:outline-boliviana-forest rounded-control mt-1 inline-block text-sm underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
           >
             {event.learnMoreLabel?.[locale] ?? t("seePhotos")} →
           </a>
@@ -54,7 +54,7 @@ function EventRow({ event }: { event: CafeEvent }) {
                 href={event.registrationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-boliviana-chili focus-visible:outline-boliviana-chili rounded-control inline-block px-4 py-1.5 text-sm font-semibold text-white outline-offset-2 hover:opacity-90 focus-visible:outline-2"
+                className="bg-boliviana-chili focus-visible:outline-boliviana-forest rounded-control inline-block px-4 py-1.5 text-sm font-semibold text-white outline-offset-2 hover:opacity-90 focus-visible:outline-2"
               >
                 {t("register")} →
               </a>
@@ -82,7 +82,7 @@ export function EventsList() {
   return (
     <main
       id="main-content"
-      className="hero-tint flex flex-1 flex-col items-center rounded-t-[3rem] px-6 py-24 shadow-[0_12px_30px_-18px_rgba(28,21,82,0.3)] sm:rounded-t-[4rem] sm:px-10"
+      className="hero-tint flex flex-1 flex-col items-center px-6 py-24 sm:px-10"
     >
       <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
         <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">

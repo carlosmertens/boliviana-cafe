@@ -54,7 +54,7 @@ export default async function LocaleLayout({
       <body className="flex min-h-full flex-col">
         <a
           href="#main-content"
-          className="rounded-control focus:outline-boliviana-chili focus:text-boliviana-ink sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:outline-2"
+          className="rounded-control focus:outline-boliviana-forest focus:text-boliviana-ink sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:outline-2"
         >
           {t("skipToContent")}
         </a>

@@ -2,7 +2,8 @@
   "common": {
     "skipToContent": "Skip to content",
     "mainNavigation": "Main navigation",
-    "openMenu": "Open main menu"
+    "openMenu": "Open main menu",
+    "language": "Language"
   },
   "banner": {
     "eventLabel": "Upcoming Event",

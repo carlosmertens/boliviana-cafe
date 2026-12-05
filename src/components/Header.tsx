@@ -12,96 +12,105 @@ import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 
 const navItems = ["about", "menu", "events", "gallery", "contact"] as const;
 
+const ring =
+  "focus-visible:outline-boliviana-forest outline-offset-2 focus-visible:outline-2";
+const idle =
+  "text-boliviana-ink/80 hover:bg-boliviana-ink/5 hover:text-boliviana-ink";
+const active = "bg-boliviana-forest text-boliviana-salt";
+
+/** A coffee bean, for the café's coffee partner, Caraya. */
+function Mark() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      className="text-boliviana-forest size-7 shrink-0"
+    >
+      <g transform="rotate(35 12 12)">
+        <ellipse cx="12" cy="12" rx="8" ry="11" fill="currentColor" />
+        <path
+          d="M12 1.5C7.5 7 16.5 17 12 22.5"
+          fill="none"
+          strokeWidth="2"
+          className="stroke-boliviana-salt"
+        />
+      </g>
+    </svg>
+  );
+}
+
 export function Header() {
   const t = useTranslations("nav");
   const tCommon = useTranslations("common");
   const pathname = usePathname();
 
-  return (
-    <Collapsible
-      aria-label={tCommon("mainNavigation")}
-      className="bg-boliviana-salt relative"
-      render={<nav />}
-    >
-      <div className="mx-auto max-w-7xl px-6 sm:px-10">
-        <div className="flex h-16 justify-between">
-          <div className="flex">
-            <div className="flex shrink-0 items-center">
-              <Link
-                href="/"
-                className="text-boliviana-ink rounded-control focus-visible:outline-boliviana-chili font-display text-2xl font-bold tracking-tight outline-offset-4 focus-visible:outline-2"
-              >
-                Boliviana
-              </Link>
-            </div>
-            <div className="hidden sm:ml-8 sm:flex sm:items-center sm:space-x-6">
-              {navItems.map((item) => {
-                const href = `/${item}`;
-                const isActive = pathname === href;
-                return (
-                  <Link
-                    key={item}
-                    href={href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={
-                      isActive
-                        ? "border-boliviana-chili text-boliviana-ink rounded-control focus-visible:outline-boliviana-chili inline-flex items-center border-b-2 px-1 pt-1 text-sm font-medium outline-offset-4 focus-visible:outline-2"
-                        : "text-boliviana-ink/70 hover:border-boliviana-ink/20 hover:text-boliviana-ink rounded-control focus-visible:outline-boliviana-chili inline-flex items-center border-b-2 border-transparent px-1 pt-1 text-sm font-medium outline-offset-4 focus-visible:outline-2"
-                    }
-                  >
-                    {t(item)}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
+  const links = (className: string) =>
+    navItems.map((item) => {
+      const href = `/${item}`;
+      const isActive = pathname === href;
+      return (
+        <li key={item}>
+          <Link
+            href={href}
+            aria-current={isActive ? "page" : undefined}
+            className={`${ring} ${isActive ? active : idle} ${className}`}
+          >
+            {t(item)}
+          </Link>
+        </li>
+      );
+    });
 
-          <div className="hidden sm:ml-6 sm:flex sm:items-center">
+  return (
+    <header className="bg-boliviana-salt text-boliviana-ink border-boliviana-ink/10 sticky top-0 z-40 border-b">
+      <Collapsible
+        aria-label={tCommon("mainNavigation")}
+        render={<nav />}
+        className="mx-auto max-w-7xl px-6 sm:px-10"
+      >
+        <div className="flex h-18 items-center justify-between gap-6">
+          <Link
+            href="/"
+            aria-current={pathname === "/" ? "page" : undefined}
+            className={`${ring} rounded-control font-display flex items-center gap-2.5 text-2xl font-bold tracking-tight`}
+          >
+            <Mark />
+            Boliviana
+          </Link>
+
+          <div className="hidden items-center gap-6 lg:flex">
+            <ul className="flex items-center gap-1 xl:gap-5">
+              {links("block rounded-full px-4 py-2 text-sm font-semibold")}
+            </ul>
             <LocaleSwitcher />
           </div>
 
-          <div className="-mr-2 flex items-center sm:hidden">
-            <CollapsibleTrigger className="group text-boliviana-ink/70 hover:bg-boliviana-ink/5 hover:text-boliviana-ink focus:outline-boliviana-chili rounded-control relative inline-flex items-center justify-center p-2 focus:outline-2 focus:-outline-offset-1">
-              <span className="absolute -inset-0.5" />
-              <span className="sr-only">{tCommon("openMenu")}</span>
-              <Menu
-                aria-hidden="true"
-                className="block size-6 group-data-panel-open:hidden"
-              />
-              <X
-                aria-hidden="true"
-                className="hidden size-6 group-data-panel-open:block"
-              />
-            </CollapsibleTrigger>
-          </div>
+          <CollapsibleTrigger
+            className={`${ring} group rounded-control hover:bg-boliviana-ink/5 -mr-2 p-2 lg:hidden`}
+          >
+            <span className="sr-only">{tCommon("openMenu")}</span>
+            <Menu
+              aria-hidden="true"
+              className="block size-7 group-data-panel-open:hidden"
+            />
+            <X
+              aria-hidden="true"
+              className="hidden size-7 group-data-panel-open:block"
+            />
+          </CollapsibleTrigger>
         </div>
-      </div>
 
-      <CollapsibleContent className="h-[var(--collapsible-panel-height)] overflow-hidden transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 sm:hidden">
-        <div className="space-y-1 pt-2 pb-3">
-          {navItems.map((item) => {
-            const href = `/${item}`;
-            const isActive = pathname === href;
-            return (
-              <Link
-                key={item}
-                href={href}
-                aria-current={isActive ? "page" : undefined}
-                className={
-                  isActive
-                    ? "bg-boliviana-chili/10 border-boliviana-chili text-boliviana-ink focus-visible:outline-boliviana-chili rounded-control block border-l-4 py-2 pr-4 pl-3 text-base font-medium -outline-offset-2 focus-visible:outline-2"
-                    : "text-boliviana-ink/70 hover:border-boliviana-ink/20 hover:bg-boliviana-ink/5 hover:text-boliviana-ink focus-visible:outline-boliviana-chili rounded-control block border-l-4 border-transparent py-2 pr-4 pl-3 text-base font-medium -outline-offset-2 focus-visible:outline-2"
-                }
-              >
-                {t(item)}
-              </Link>
-            );
-          })}
-        </div>
-        <div className="border-boliviana-ink/10 border-t px-4 py-4">
-          <LocaleSwitcher />
-        </div>
-      </CollapsibleContent>
-    </Collapsible>
+        <CollapsibleContent className="h-[var(--collapsible-panel-height)] max-h-[calc(100dvh-4.5rem)] overflow-y-auto transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none lg:hidden">
+          <ul className="space-y-1 pt-1 pb-4">
+            {links(
+              "rounded-control font-display block px-4 py-2.5 text-2xl font-semibold",
+            )}
+          </ul>
+          <div className="border-boliviana-ink/10 border-t py-4">
+            <LocaleSwitcher />
+          </div>
+        </CollapsibleContent>
+      </Collapsible>
+    </header>
   );
 }
