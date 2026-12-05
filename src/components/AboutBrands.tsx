@@ -1,109 +1,135 @@
-import { Star, Sun, Moon } from "lucide-react";
-import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
+import { brandLook } from "@/components/HomeSections";
+import type { Locale } from "@/i18n/routing";
 import { partnerBrands, type PartnerBrand } from "@/lib/brands";
+import { gallerySections } from "@/lib/gallery";
 
-const icons = {
-  dieSeeleBoliviens: Star,
-  carayaCoffee: Sun,
-  miskisimi: Moon,
-} as const;
+// One photo per brand story; no hands, no people (caraya-6 has a person in it).
+const photoIds: Record<PartnerBrand["id"], string> = {
+  carayaCoffee: "caraya-2",
+  dieSeeleBoliviens: "die-seele-8",
+  miskisimi: "miskisimi-7",
+};
 
-const iconColors = {
-  chili: "text-boliviana-chili",
-  ink: "text-boliviana-ink",
-  forest: "text-boliviana-forest",
-} as const;
+const wrap = "mx-auto max-w-7xl px-6 sm:px-10";
+const heading =
+  "font-display text-3xl font-bold tracking-tight text-balance sm:text-5xl";
 
-const underlineColors = {
-  chili: "decoration-boliviana-chili",
-  ink: "decoration-boliviana-ink",
-  forest: "decoration-boliviana-forest",
-} as const;
+/** Message strings mark paragraph breaks with a blank line. */
+function Paragraphs({ text }: { text: string }) {
+  return text
+    .split("\n\n")
+    .map((paragraph) => <p key={paragraph}>{paragraph}</p>);
+}
 
-function BrandChapter({ brand }: { brand: PartnerBrand }) {
+function BrandBand({ brand, flip }: { brand: PartnerBrand; flip: boolean }) {
   const t = useTranslations(`about.brands.${brand.id}`);
-  const tCommon = useTranslations("about");
-  const Icon = icons[brand.id];
+  const tAbout = useTranslations("about");
+  const locale = useLocale() as Locale;
+  const photo = gallerySections
+    .flatMap((section) => section.photos)
+    .find((p) => p.id === photoIds[brand.id]);
+  const links = [
+    [brand.external.websiteUrl, tAbout("visitWebsite")],
+    [brand.external.instagramUrl, tAbout("visitInstagram")],
+  ];
 
   return (
-    <div className="flex flex-col items-start gap-3 py-8 sm:flex-row sm:items-center sm:gap-6">
-      <Icon
-        aria-hidden="true"
-        className={`size-8 shrink-0 ${iconColors[brand.color]}`}
-      />
-      <div className="flex-1">
-        <p className="text-boliviana-ink/60 text-xs font-bold tracking-[0.2em] uppercase">
-          {t("chapterLabel")}
-        </p>
-        <h2
-          className={`font-script decoration-3 underline-offset-4 ${underlineColors[brand.color]} text-boliviana-ink text-3xl font-semibold underline`}
+    <article
+      className={`grid text-white md:grid-cols-2 ${brandLook[brand.id].tone}`}
+    >
+      {photo && (
+        <div
+          className={`relative min-h-80 overflow-hidden md:min-h-[32rem] ${flip ? "md:order-last" : ""}`}
         >
-          {t("name")}
-        </h2>
-        <p className="text-boliviana-ink/80 mt-1 max-w-xl">{t("blurb")}</p>
+          <Image
+            src={photo.src}
+            alt={photo.alt[locale]}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            // miskisimi-7 has Instagram's carousel arrows baked in; zoom past them.
+            className={`object-cover ${brand.id === "miskisimi" ? "scale-125" : ""}`}
+          />
+        </div>
+      )}
+      <div className="flex flex-col justify-center gap-4 px-6 py-14 sm:px-12 lg:px-20">
+        <p className="font-semibold text-white/90">{t("chapterLabel")}</p>
+        <h3 className={heading}>{t("name")}</h3>
+        <p className="max-w-md text-lg text-white/90">{t("blurb")}</p>
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-2">
+          {links.map(([href, label]) => (
+            <li key={href}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-control focus-visible:outline-boliviana-gold font-semibold underline underline-offset-4 outline-offset-4 focus-visible:outline-2"
+              >
+                {label}
+                <span className="sr-only">: {t("name")}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
-        <a
-          href={brand.external.websiteUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-boliviana-ink focus-visible:outline-boliviana-forest rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
-        >
-          {tCommon("visitWebsite")} →
-        </a>
-        <a
-          href={brand.external.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-boliviana-ink focus-visible:outline-boliviana-forest rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
-        >
-          {tCommon("visitInstagram")} →
-        </a>
-      </div>
-    </div>
+    </article>
   );
 }
 
-/** About page content: shared intro, then one compact "chapter" row per partner brand (Proposal B). */
+/** About page: opening, the story of the place, then one band per partner brand. */
 export function AboutBrands() {
   const t = useTranslations("about");
+  const tHome = useTranslations("home");
+  const locale = useLocale() as Locale;
+  // A wider shot of die-seele-3, with the table; its alt text fits both.
+  const entrance = gallerySections
+    .flatMap((section) => section.photos)
+    .find((p) => p.id === "die-seele-3");
 
   return (
-    <main
-      id="main-content"
-      className="hero-tint flex flex-1 flex-col items-center px-6 py-24 sm:px-10"
-    >
-      <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
-        <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">
-          {t("title")}
-        </h1>
-        <p className="text-boliviana-ink/80 max-w-xl text-lg text-balance">
-          {t("lead")}
-        </p>
-        <p className="text-boliviana-ink/70 max-w-xl text-balance">
-          {t("story")}
-        </p>
-        <p className="text-boliviana-ink/70 max-w-xl text-balance">
-          {t("storyDetail")}
-        </p>
-      </div>
+    <main id="main-content" className="flex-1">
+      <header className="bg-boliviana-forest text-boliviana-salt">
+        <div className={`${wrap} py-16 sm:py-24`}>
+          <h1 className="font-display text-5xl leading-[0.98] font-bold tracking-tight text-balance sm:text-7xl">
+            {t("title")}
+          </h1>
+          <p className="mt-6 max-w-xl text-xl text-balance">{t("lead")}</p>
+        </div>
+      </header>
 
       <div
-        aria-hidden="true"
-        className="textile-stripe my-10 h-1.5 w-24 rounded-full"
-      />
+        className={`${wrap} grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2`}
+      >
+        <div className="max-w-prose space-y-5 text-lg leading-relaxed">
+          <Paragraphs text={t("story")} />
+        </div>
+        {entrance && (
+          <Image
+            src="/images/home/front-cafe.jpg"
+            alt={entrance.alt[locale]}
+            width={1200}
+            height={1600}
+            sizes="(min-width: 640px) 512px, 100vw"
+            className="h-auto w-full max-w-lg justify-self-center rounded-3xl"
+          />
+        )}
+      </div>
 
-      <div className="divide-boliviana-ink/10 w-full max-w-3xl divide-y">
-        {partnerBrands.map((brand) => (
-          <BrandChapter key={brand.id} brand={brand} />
+      <section className="bg-boliviana-gold">
+        <div
+          className={`${wrap} font-display grid gap-8 py-16 text-xl leading-relaxed sm:py-24 lg:grid-cols-2 lg:gap-12`}
+        >
+          <Paragraphs text={t("storyDetail")} />
+        </div>
+      </section>
+
+      <section>
+        <h2 className={`${wrap} ${heading} py-16`}>{tHome("threeTitle")}</h2>
+        {partnerBrands.map((brand, index) => (
+          <BrandBand key={brand.id} brand={brand} flip={index % 2 === 1} />
         ))}
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="textile-stripe mt-10 h-1.5 w-24 rounded-full"
-      />
+      </section>
     </main>
   );
 }
