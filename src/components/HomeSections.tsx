@@ -14,7 +14,10 @@ const heading =
   "font-display text-3xl font-bold tracking-tight text-balance sm:text-5xl";
 
 // One photo per brand, from the curated gallery so alt texts come with it.
-const brandLook: Record<PartnerBrand["id"], { photo: string; tone: string }> = {
+export const brandLook: Record<
+  PartnerBrand["id"],
+  { photo: string; tone: string }
+> = {
   carayaCoffee: { photo: "caraya-1", tone: "bg-boliviana-forest" },
   dieSeeleBoliviens: { photo: "die-seele-1", tone: "bg-boliviana-chili" },
   miskisimi: { photo: "miskisimi-7", tone: "bg-boliviana-plum" },
