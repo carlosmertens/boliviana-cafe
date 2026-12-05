@@ -2,106 +2,117 @@ import { useFormatter, useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/routing";
 import { formatEventTime, upcomingEvents, type CafeEvent } from "@/lib/events";
 
-function EventRow({ event }: { event: CafeEvent }) {
+const wrap = "mx-auto max-w-5xl px-6 sm:px-10";
+const ring =
+  "rounded-control focus-visible:outline-boliviana-forest outline-offset-4 focus-visible:outline-2";
+
+function Registration({ event }: { event: CafeEvent }) {
+  const t = useTranslations("events");
+  const locale = useLocale() as Locale;
+
+  if (event.registrationRequired === undefined) return null;
+  if (!event.registrationRequired) {
+    return <p className="text-sm font-semibold">{t("noRegistrationNeeded")}</p>;
+  }
+  if (!event.registrationUrl) {
+    return <p className="text-sm font-semibold">{t("registrationRequired")}</p>;
+  }
+
+  return (
+    <a
+      href={event.registrationUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`${ring} bg-boliviana-forest text-boliviana-salt inline-block px-5 py-2.5 text-sm font-semibold hover:opacity-90`}
+    >
+      {t("register")}
+      <span className="sr-only">: {event.title[locale]}</span>
+    </a>
+  );
+}
+
+/** One event as a ticket: a date stub, then the details. The next one is gold. */
+function EventTicket({ event, next }: { event: CafeEvent; next: boolean }) {
   const t = useTranslations("events");
   const locale = useLocale() as Locale;
   const format = useFormatter();
   const date = new Date(`${event.date}T00:00:00Z`);
+  const part = (options: {
+    weekday?: "long";
+    day?: "numeric";
+    month?: "long";
+  }) => format.dateTime(date, { ...options, timeZone: "UTC" });
 
   return (
-    <div className="flex flex-col items-start gap-4 py-8 sm:flex-row">
-      <div className="border-boliviana-ink text-boliviana-ink flex size-16 shrink-0 flex-col items-center justify-center rounded-full border-2">
-        <span className="text-[10px] font-bold tracking-wide uppercase opacity-70">
-          {format.dateTime(date, { month: "short", timeZone: "UTC" })}
+    <li className="border-boliviana-ink/15 grid overflow-hidden rounded-3xl border bg-white sm:grid-cols-[11rem_1fr]">
+      <time
+        dateTime={event.date}
+        className={`border-boliviana-ink/25 flex items-baseline gap-3 border-b-2 border-dashed px-6 py-4 sm:flex-col sm:items-center sm:justify-center sm:gap-0 sm:border-r-2 sm:border-b-0 ${
+          next
+            ? "bg-boliviana-gold text-boliviana-ink"
+            : "bg-boliviana-forest text-boliviana-salt"
+        }`}
+      >
+        <span className="font-semibold">{part({ weekday: "long" })}</span>
+        <span className="font-display text-4xl leading-none font-bold sm:text-7xl">
+          {part({ day: "numeric" })}
         </span>
-        <span className="font-script text-2xl leading-none">
-          {format.dateTime(date, { day: "numeric", timeZone: "UTC" })}
-        </span>
-      </div>
+        <span className="font-semibold">{part({ month: "long" })}</span>
+      </time>
 
-      <div className="flex-1">
-        <p className="text-boliviana-ink/60 text-sm">
-          {format.dateTime(date, {
-            weekday: "short",
-            day: "numeric",
-            month: "short",
-            timeZone: "UTC",
-          })}{" "}
-          · {formatEventTime(event, t("tbc"))}
+      <div className="flex flex-col items-start gap-3 p-6 sm:p-8">
+        <p className="text-boliviana-chili font-semibold">
+          {formatEventTime(event, t("tbc"))}
         </p>
-        <h2 className="text-boliviana-ink text-2xl font-semibold">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-balance sm:text-3xl">
           {event.title[locale]}
         </h2>
-        <p className="text-boliviana-ink/80 mt-1 max-w-xl">
+        <p className="text-boliviana-ink/80 max-w-xl leading-relaxed">
           {event.description?.[locale] ?? t("tbc")}
         </p>
-
         {event.learnMoreUrl && (
           <a
             href={event.learnMoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-boliviana-ink/70 hover:text-boliviana-ink focus-visible:outline-boliviana-forest rounded-control mt-1 inline-block text-sm underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
+            className={`${ring} text-sm underline underline-offset-4`}
           >
-            {event.learnMoreLabel?.[locale] ?? t("seePhotos")} →
+            {event.learnMoreLabel?.[locale] ?? t("seePhotos")}
           </a>
         )}
-
-        <div className="mt-3">
-          {event.registrationRequired ? (
-            event.registrationUrl ? (
-              <a
-                href={event.registrationUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-boliviana-chili focus-visible:outline-boliviana-forest rounded-control inline-block px-4 py-1.5 text-sm font-semibold text-white outline-offset-2 hover:opacity-90 focus-visible:outline-2"
-              >
-                {t("register")} →
-              </a>
-            ) : (
-              <p className="text-boliviana-ink/60 text-sm">
-                {t("registrationRequired")}
-              </p>
-            )
-          ) : event.registrationRequired === false ? (
-            <p className="text-boliviana-ink/50 text-sm">
-              {t("noRegistrationNeeded")}
-            </p>
-          ) : null}
-        </div>
+        <Registration event={event} />
       </div>
-    </div>
+    </li>
   );
 }
 
-/** Events page content: shared intro, then a chronological list of upcoming events (Proposal 1). */
+/** Events page: intro, then upcoming events in date order. */
 export function EventsList() {
   const t = useTranslations("events");
   const items = upcomingEvents();
 
   return (
-    <main
-      id="main-content"
-      className="hero-tint flex flex-1 flex-col items-center px-6 py-24 sm:px-10"
-    >
-      <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
-        <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">
-          {t("title")}
-        </h1>
-        <p className="text-boliviana-ink/80 max-w-xl text-lg text-balance">
-          {t("intro")}
-        </p>
-      </div>
-
-      {items.length === 0 ? (
-        <p className="text-boliviana-ink/70 mt-14 text-lg">{t("empty")}</p>
-      ) : (
-        <div className="divide-boliviana-ink/10 mt-14 w-full max-w-2xl divide-y">
-          {items.map((event) => (
-            <EventRow key={event.id} event={event} />
-          ))}
+    <main id="main-content" className="flex-1">
+      <header className="bg-boliviana-forest text-boliviana-salt">
+        <div className={`${wrap} py-14 sm:py-20`}>
+          <h1 className="font-display text-5xl leading-[0.98] font-bold tracking-tight text-balance sm:text-7xl">
+            {t("title")}
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-balance">{t("intro")}</p>
         </div>
-      )}
+      </header>
+
+      <div className={`${wrap} py-12 sm:py-20`}>
+        {items.length === 0 ? (
+          <p className="font-display text-2xl font-semibold">{t("empty")}</p>
+        ) : (
+          <ul className="space-y-6">
+            {items.map((event, index) => (
+              <EventTicket key={event.id} event={event} next={index === 0} />
+            ))}
+          </ul>
+        )}
+      </div>
     </main>
   );
 }
