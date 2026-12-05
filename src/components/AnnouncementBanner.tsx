@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { Megaphone, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getActiveAnnouncement, isAnnouncementEvent } from "@/lib/announcement";
 import { formatEventTime } from "@/lib/events";
@@ -76,29 +77,34 @@ export function AnnouncementBanner() {
     ? announcement.title[locale]
     : announcement.message[locale];
 
+  const title = <span className="font-semibold">{detail}</span>;
+
   return (
-    <div className="bg-boliviana-gold">
-      <div className="mx-auto flex max-w-7xl items-start gap-3 px-6 py-3 sm:px-10">
-        <Megaphone
-          aria-hidden="true"
-          className="text-boliviana-ink mt-0.5 size-5 shrink-0"
-        />
-        <div className="flex-1 space-y-0.5">
-          <p className="text-boliviana-ink/70 text-xs font-bold tracking-wide uppercase">
+    <div className="bg-boliviana-chili text-white">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-6 py-2.5 sm:px-10">
+        <p className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span className="bg-boliviana-gold text-boliviana-ink rounded-full px-3 py-0.5 text-xs font-bold">
             {label}
-          </p>
-          {dateLine && (
-            <p className="text-boliviana-ink/80 text-sm">{dateLine}</p>
+          </span>
+          {dateLine && <span className="text-white/90">{dateLine}</span>}
+          {isEvent ? (
+            <Link
+              href="/events"
+              className="rounded-control underline underline-offset-4 outline-offset-2 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              {title}
+            </Link>
+          ) : (
+            title
           )}
-          <p className="text-boliviana-ink text-sm font-semibold">{detail}</p>
-        </div>
+        </p>
         {dismissible && (
           <Button
             type="button"
             variant="ghost"
             size="icon"
             onClick={handleDismiss}
-            className="text-boliviana-ink/70 hover:bg-boliviana-ink/10 hover:text-boliviana-ink focus-visible:ring-boliviana-forest/50 -m-1.5 shrink-0 self-center"
+            className="-mr-2 shrink-0 text-white hover:bg-white/15 hover:text-white focus-visible:border-white focus-visible:ring-white"
           >
             <span className="sr-only">{t("dismiss")}</span>
             <X aria-hidden="true" className="size-5" />
