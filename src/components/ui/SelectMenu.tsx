@@ -57,7 +57,7 @@ export function SelectMenu({
         {label}
       </label>
       <Select value={selected.id} onValueChange={(id) => id && onChange(id)}>
-        <SelectTrigger className="text-boliviana-ink focus-visible:ring-boliviana-chili/50 focus-visible:border-boliviana-chili w-full bg-white">
+        <SelectTrigger className="text-boliviana-ink focus-visible:ring-boliviana-forest/50 focus-visible:border-boliviana-forest w-full bg-white">
           <SelectValue>
             {icon && (
               <span
@@ -83,7 +83,7 @@ export function SelectMenu({
             <SelectItem
               key={option.id}
               value={option.id}
-              className="data-[highlighted]:bg-boliviana-chili/10 data-selected:bg-boliviana-chili/10"
+              className="data-[highlighted]:bg-boliviana-forest/10 data-selected:bg-boliviana-forest/10"
             >
               {option.avatar && (
                 // eslint-disable-next-line @next/next/no-img-element

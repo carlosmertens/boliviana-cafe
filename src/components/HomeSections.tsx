@@ -9,7 +9,7 @@ import { gallerySections } from "@/lib/gallery";
 import { siteConfig } from "@/lib/site";
 
 const ring =
-  "rounded-control focus-visible:outline-boliviana-chili outline-offset-4 focus-visible:outline-2";
+  "rounded-control focus-visible:outline-boliviana-forest outline-offset-4 focus-visible:outline-2";
 const heading =
   "font-display text-3xl font-bold tracking-tight text-balance sm:text-5xl";
 

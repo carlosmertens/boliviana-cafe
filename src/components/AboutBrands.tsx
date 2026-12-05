@@ -48,7 +48,7 @@ function BrandChapter({ brand }: { brand: PartnerBrand }) {
           href={brand.external.websiteUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-boliviana-ink focus-visible:outline-boliviana-chili rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
+          className="text-boliviana-ink focus-visible:outline-boliviana-forest rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
         >
           {tCommon("visitWebsite")} →
         </a>
@@ -56,7 +56,7 @@ function BrandChapter({ brand }: { brand: PartnerBrand }) {
           href={brand.external.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-boliviana-ink focus-visible:outline-boliviana-chili rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
+          className="text-boliviana-ink focus-visible:outline-boliviana-forest rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
         >
           {tCommon("visitInstagram")} →
         </a>
@@ -72,7 +72,7 @@ export function AboutBrands() {
   return (
     <main
       id="main-content"
-      className="hero-tint flex flex-1 flex-col items-center rounded-t-[3rem] px-6 py-24 shadow-[0_12px_30px_-18px_rgba(28,21,82,0.3)] sm:rounded-t-[4rem] sm:px-10"
+      className="hero-tint flex flex-1 flex-col items-center px-6 py-24 sm:px-10"
     >
       <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
         <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">
