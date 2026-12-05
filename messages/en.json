@@ -98,5 +98,15 @@
   "impressum": {
     "title": "Impressum",
     "intro": "This legal notice is provided in German, as required under German law."
+  },
+  "home": {
+    "eyebrow": "Winsstraße 17, Berlin",
+    "menuCta": "See the menu",
+    "threeTitle": "Three brands, one table",
+    "eventsTitle": "Coming up",
+    "allEvents": "All events",
+    "visitTitle": "Come by",
+    "directions": "Directions in Google Maps",
+    "storefrontAlt": "The entrance of Boliviana under its neon sign"
   }
 }

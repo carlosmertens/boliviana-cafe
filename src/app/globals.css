@@ -7,20 +7,22 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --color-boliviana-cream: #fbf3e7;
-  --color-boliviana-pink: #e21c76;
-  --color-boliviana-navy: #1c1552;
-  --color-boliviana-orange: #f0762b;
-  --color-boliviana-purple: #5b2a86;
-  --color-boliviana-yellow: #f6de4b;
-  --font-sans: var(--font-jost);
-  --font-script: var(--font-caveat);
+  /* Taken from the food and its origins. */
+  --color-boliviana-salt: #f7f6f1; /* page */
+  --color-boliviana-ink: #17251f; /* text */
+  --color-boliviana-forest: #123d32; /* Yungas coffee leaves */
+  --color-boliviana-gold: #f4b63f; /* salteña crust; on dark only as text */
+  --color-boliviana-chili: #b83a1b; /* ají; 5.3:1 on salt */
+  --color-boliviana-plum: #4a1f40; /* high-altitude grapes */
+  --font-sans: var(--font-instrument);
+  --font-display: var(--font-bricolage);
+  --font-script: var(--font-bricolage);
   --radius-control: 0.75rem;
 }
 
 /*
  * Project rule: every interactive element's keyboard-focus ring uses
- * boliviana-pink (`focus-visible:outline-boliviana-pink`), regardless of
+ * boliviana-chili (`focus-visible:outline-boliviana-chili`), regardless of
  * that element's own color, so focus is a single consistent signal
  * across the site. This is separate from internal component states like
  * a dropdown's hovered/active option highlight, which can use another
@@ -33,27 +35,13 @@
  */
 
 body {
-  background: var(--color-boliviana-cream);
-  color: var(--color-boliviana-navy);
-}
-
-/*
- * Evokes the café's actual neon storefront sign (white tube lettering with
- * a soft purple glow bloom) as a subtle accent on the wordmark.
- */
-.neon-wordmark {
-  text-shadow:
-    0 0 2px rgba(28, 21, 82, 0.8),
-    0 0 12px rgba(122, 38, 191, 0.95),
-    0 0 26px rgba(122, 38, 191, 0.85),
-    0 0 46px rgba(122, 38, 191, 0.7),
-    0 0 72px rgba(122, 38, 191, 0.55),
-    0 0 108px rgba(122, 38, 191, 0.35);
+  background: var(--color-boliviana-salt);
+  color: var(--color-boliviana-ink);
 }
 
 /*
  * Crossed-diagonal wash for every page except the homepage (which keeps its
- * own solid bg-boliviana-pink hero) — paired with rounded-t-[3rem] and a
+ * own solid bg-boliviana-chili hero) — paired with rounded-t-[3rem] and a
  * soft shadow on that page's <main> to echo the homepage hero's curvy shape
  * without repainting the page a solid color. Two layered diagonals: navy
  * (top-left) to pink (bottom-right), and pink (top-right) to navy
@@ -63,19 +51,19 @@ body {
  * the middle, instead of collapsing into a single left-to-right blend.
  */
 .hero-tint {
-  background-color: var(--color-boliviana-cream);
+  background-color: var(--color-boliviana-salt);
   background-image:
     linear-gradient(
       to bottom right,
-      color-mix(in srgb, var(--color-boliviana-navy) 8%, transparent) 0%,
+      color-mix(in srgb, var(--color-boliviana-forest) 7%, transparent) 0%,
       transparent 50%,
-      color-mix(in srgb, var(--color-boliviana-pink) 8%, transparent) 100%
+      color-mix(in srgb, var(--color-boliviana-gold) 14%, transparent) 100%
     ),
     linear-gradient(
       to bottom left,
-      color-mix(in srgb, var(--color-boliviana-pink) 8%, transparent) 0%,
+      color-mix(in srgb, var(--color-boliviana-gold) 14%, transparent) 0%,
       transparent 50%,
-      color-mix(in srgb, var(--color-boliviana-navy) 8%, transparent) 100%
+      color-mix(in srgb, var(--color-boliviana-forest) 7%, transparent) 100%
     );
 }
 
@@ -88,16 +76,16 @@ body {
 .textile-stripe {
   background: repeating-linear-gradient(
     90deg,
-    var(--color-boliviana-pink) 0%,
-    var(--color-boliviana-pink) 8%,
-    var(--color-boliviana-yellow) 8%,
-    var(--color-boliviana-yellow) 16%,
-    var(--color-boliviana-navy) 16%,
-    var(--color-boliviana-navy) 24%,
-    var(--color-boliviana-purple) 24%,
-    var(--color-boliviana-purple) 32%,
-    var(--color-boliviana-cream) 32%,
-    var(--color-boliviana-cream) 40%
+    var(--color-boliviana-chili) 0%,
+    var(--color-boliviana-chili) 8%,
+    var(--color-boliviana-gold) 8%,
+    var(--color-boliviana-gold) 16%,
+    var(--color-boliviana-ink) 16%,
+    var(--color-boliviana-ink) 24%,
+    var(--color-boliviana-forest) 24%,
+    var(--color-boliviana-forest) 32%,
+    var(--color-boliviana-salt) 32%,
+    var(--color-boliviana-salt) 40%
   );
 }
 /*

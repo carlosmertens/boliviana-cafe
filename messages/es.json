@@ -98,5 +98,15 @@
   "impressum": {
     "title": "Impressum",
     "intro": "Este aviso legal se presenta en alemán, conforme a la legislación alemana."
+  },
+  "home": {
+    "eyebrow": "Winsstraße 17, Berlín",
+    "menuCta": "Ver la carta",
+    "threeTitle": "Tres marcas, una mesa",
+    "eventsTitle": "Próximamente",
+    "allEvents": "Todos los eventos",
+    "visitTitle": "Visítanos",
+    "directions": "Ruta en Google Maps",
+    "storefrontAlt": "La entrada de Boliviana bajo su letrero de neón"
   }
 }

@@ -20,7 +20,7 @@ export function Header() {
   return (
     <Collapsible
       aria-label={tCommon("mainNavigation")}
-      className="bg-boliviana-cream relative"
+      className="bg-boliviana-salt relative"
       render={<nav />}
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
@@ -29,9 +29,9 @@ export function Header() {
             <div className="flex shrink-0 items-center">
               <Link
                 href="/"
-                className="text-boliviana-navy rounded-control focus-visible:outline-boliviana-pink neon-wordmark text-xl font-normal tracking-[0.3em] outline-offset-4 focus-visible:outline-2"
+                className="text-boliviana-ink rounded-control focus-visible:outline-boliviana-chili font-display text-2xl font-bold tracking-tight outline-offset-4 focus-visible:outline-2"
               >
-                BOLIVIANA
+                Boliviana
               </Link>
             </div>
             <div className="hidden sm:ml-8 sm:flex sm:items-center sm:space-x-6">
@@ -45,8 +45,8 @@ export function Header() {
                     aria-current={isActive ? "page" : undefined}
                     className={
                       isActive
-                        ? "border-boliviana-pink text-boliviana-navy rounded-control focus-visible:outline-boliviana-pink inline-flex items-center border-b-2 px-1 pt-1 text-sm font-medium outline-offset-4 focus-visible:outline-2"
-                        : "text-boliviana-navy/70 hover:border-boliviana-navy/20 hover:text-boliviana-navy rounded-control focus-visible:outline-boliviana-pink inline-flex items-center border-b-2 border-transparent px-1 pt-1 text-sm font-medium outline-offset-4 focus-visible:outline-2"
+                        ? "border-boliviana-chili text-boliviana-ink rounded-control focus-visible:outline-boliviana-chili inline-flex items-center border-b-2 px-1 pt-1 text-sm font-medium outline-offset-4 focus-visible:outline-2"
+                        : "text-boliviana-ink/70 hover:border-boliviana-ink/20 hover:text-boliviana-ink rounded-control focus-visible:outline-boliviana-chili inline-flex items-center border-b-2 border-transparent px-1 pt-1 text-sm font-medium outline-offset-4 focus-visible:outline-2"
                     }
                   >
                     {t(item)}
@@ -61,7 +61,7 @@ export function Header() {
           </div>
 
           <div className="-mr-2 flex items-center sm:hidden">
-            <CollapsibleTrigger className="group text-boliviana-navy/70 hover:bg-boliviana-navy/5 hover:text-boliviana-navy focus:outline-boliviana-pink rounded-control relative inline-flex items-center justify-center p-2 focus:outline-2 focus:-outline-offset-1">
+            <CollapsibleTrigger className="group text-boliviana-ink/70 hover:bg-boliviana-ink/5 hover:text-boliviana-ink focus:outline-boliviana-chili rounded-control relative inline-flex items-center justify-center p-2 focus:outline-2 focus:-outline-offset-1">
               <span className="absolute -inset-0.5" />
               <span className="sr-only">{tCommon("openMenu")}</span>
               <Menu
@@ -89,8 +89,8 @@ export function Header() {
                 aria-current={isActive ? "page" : undefined}
                 className={
                   isActive
-                    ? "bg-boliviana-pink/10 border-boliviana-pink text-boliviana-navy focus-visible:outline-boliviana-pink rounded-control block border-l-4 py-2 pr-4 pl-3 text-base font-medium -outline-offset-2 focus-visible:outline-2"
-                    : "text-boliviana-navy/70 hover:border-boliviana-navy/20 hover:bg-boliviana-navy/5 hover:text-boliviana-navy focus-visible:outline-boliviana-pink rounded-control block border-l-4 border-transparent py-2 pr-4 pl-3 text-base font-medium -outline-offset-2 focus-visible:outline-2"
+                    ? "bg-boliviana-chili/10 border-boliviana-chili text-boliviana-ink focus-visible:outline-boliviana-chili rounded-control block border-l-4 py-2 pr-4 pl-3 text-base font-medium -outline-offset-2 focus-visible:outline-2"
+                    : "text-boliviana-ink/70 hover:border-boliviana-ink/20 hover:bg-boliviana-ink/5 hover:text-boliviana-ink focus-visible:outline-boliviana-chili rounded-control block border-l-4 border-transparent py-2 pr-4 pl-3 text-base font-medium -outline-offset-2 focus-visible:outline-2"
                 }
               >
                 {t(item)}
@@ -98,7 +98,7 @@ export function Header() {
             );
           })}
         </div>
-        <div className="border-boliviana-navy/10 border-t px-4 py-4">
+        <div className="border-boliviana-ink/10 border-t px-4 py-4">
           <LocaleSwitcher />
         </div>
       </CollapsibleContent>

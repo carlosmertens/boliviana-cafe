@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Jost, Caveat } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -10,15 +10,14 @@ import { CafeJsonLd } from "@/components/CafeJsonLd";
 import { Footer } from "@/components/Footer";
 import "../globals.css";
 
-const jost = Jost({
-  variable: "--font-jost",
-  weight: ["400", "500", "600", "700"],
+// Self-hosted by next/font at build time: browsers never contact Google.
+const display = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
-  weight: ["500", "600", "700"],
+const body = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
 });
 
@@ -50,12 +49,12 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${jost.variable} ${caveat.variable} h-full antialiased`}
+      className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a
           href="#main-content"
-          className="rounded-control focus:outline-boliviana-pink focus:text-boliviana-navy sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:outline-2"
+          className="rounded-control focus:outline-boliviana-chili focus:text-boliviana-ink sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:outline-2"
         >
           {t("skipToContent")}
         </a>

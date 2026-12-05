@@ -9,15 +9,15 @@ const icons = {
 } as const;
 
 const iconColors = {
-  pink: "text-boliviana-pink",
-  navy: "text-boliviana-navy",
-  purple: "text-boliviana-purple",
+  chili: "text-boliviana-chili",
+  ink: "text-boliviana-ink",
+  forest: "text-boliviana-forest",
 } as const;
 
 const underlineColors = {
-  pink: "decoration-boliviana-pink",
-  navy: "decoration-boliviana-navy",
-  purple: "decoration-boliviana-purple",
+  chili: "decoration-boliviana-chili",
+  ink: "decoration-boliviana-ink",
+  forest: "decoration-boliviana-forest",
 } as const;
 
 function BrandChapter({ brand }: { brand: PartnerBrand }) {
@@ -32,15 +32,15 @@ function BrandChapter({ brand }: { brand: PartnerBrand }) {
         className={`size-8 shrink-0 ${iconColors[brand.color]}`}
       />
       <div className="flex-1">
-        <p className="text-boliviana-navy/60 text-xs font-bold tracking-[0.2em] uppercase">
+        <p className="text-boliviana-ink/60 text-xs font-bold tracking-[0.2em] uppercase">
           {t("chapterLabel")}
         </p>
         <h2
-          className={`font-script decoration-3 underline-offset-4 ${underlineColors[brand.color]} text-boliviana-navy text-3xl font-semibold underline`}
+          className={`font-script decoration-3 underline-offset-4 ${underlineColors[brand.color]} text-boliviana-ink text-3xl font-semibold underline`}
         >
           {t("name")}
         </h2>
-        <p className="text-boliviana-navy/80 mt-1 max-w-xl">{t("blurb")}</p>
+        <p className="text-boliviana-ink/80 mt-1 max-w-xl">{t("blurb")}</p>
       </div>
 
       <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end">
@@ -48,7 +48,7 @@ function BrandChapter({ brand }: { brand: PartnerBrand }) {
           href={brand.external.websiteUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-boliviana-navy focus-visible:outline-boliviana-pink rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
+          className="text-boliviana-ink focus-visible:outline-boliviana-chili rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
         >
           {tCommon("visitWebsite")} →
         </a>
@@ -56,7 +56,7 @@ function BrandChapter({ brand }: { brand: PartnerBrand }) {
           href={brand.external.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-boliviana-navy focus-visible:outline-boliviana-pink rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
+          className="text-boliviana-ink focus-visible:outline-boliviana-chili rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2"
         >
           {tCommon("visitInstagram")} →
         </a>
@@ -75,16 +75,16 @@ export function AboutBrands() {
       className="hero-tint flex flex-1 flex-col items-center rounded-t-[3rem] px-6 py-24 shadow-[0_12px_30px_-18px_rgba(28,21,82,0.3)] sm:rounded-t-[4rem] sm:px-10"
     >
       <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
-        <h1 className="text-boliviana-navy text-4xl font-semibold sm:text-5xl">
+        <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">
           {t("title")}
         </h1>
-        <p className="text-boliviana-navy/80 max-w-xl text-lg text-balance">
+        <p className="text-boliviana-ink/80 max-w-xl text-lg text-balance">
           {t("lead")}
         </p>
-        <p className="text-boliviana-navy/70 max-w-xl text-balance">
+        <p className="text-boliviana-ink/70 max-w-xl text-balance">
           {t("story")}
         </p>
-        <p className="text-boliviana-navy/70 max-w-xl text-balance">
+        <p className="text-boliviana-ink/70 max-w-xl text-balance">
           {t("storyDetail")}
         </p>
       </div>
@@ -94,7 +94,7 @@ export function AboutBrands() {
         className="textile-stripe my-10 h-1.5 w-24 rounded-full"
       />
 
-      <div className="divide-boliviana-navy/10 w-full max-w-3xl divide-y">
+      <div className="divide-boliviana-ink/10 w-full max-w-3xl divide-y">
         {partnerBrands.map((brand) => (
           <BrandChapter key={brand.id} brand={brand} />
         ))}

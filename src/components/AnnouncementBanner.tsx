@@ -77,20 +77,20 @@ export function AnnouncementBanner() {
     : announcement.message[locale];
 
   return (
-    <div className="bg-boliviana-yellow">
+    <div className="bg-boliviana-gold">
       <div className="mx-auto flex max-w-7xl items-start gap-3 px-6 py-3 sm:px-10">
         <Megaphone
           aria-hidden="true"
-          className="text-boliviana-navy mt-0.5 size-5 shrink-0"
+          className="text-boliviana-ink mt-0.5 size-5 shrink-0"
         />
         <div className="flex-1 space-y-0.5">
-          <p className="text-boliviana-navy/70 text-xs font-bold tracking-wide uppercase">
+          <p className="text-boliviana-ink/70 text-xs font-bold tracking-wide uppercase">
             {label}
           </p>
           {dateLine && (
-            <p className="text-boliviana-navy/80 text-sm">{dateLine}</p>
+            <p className="text-boliviana-ink/80 text-sm">{dateLine}</p>
           )}
-          <p className="text-boliviana-navy text-sm font-semibold">{detail}</p>
+          <p className="text-boliviana-ink text-sm font-semibold">{detail}</p>
         </div>
         {dismissible && (
           <Button
@@ -98,7 +98,7 @@ export function AnnouncementBanner() {
             variant="ghost"
             size="icon"
             onClick={handleDismiss}
-            className="text-boliviana-navy/70 hover:bg-boliviana-navy/10 hover:text-boliviana-navy focus-visible:ring-boliviana-purple/50 -m-1.5 shrink-0 self-center"
+            className="text-boliviana-ink/70 hover:bg-boliviana-ink/10 hover:text-boliviana-ink focus-visible:ring-boliviana-forest/50 -m-1.5 shrink-0 self-center"
           >
             <span className="sr-only">{t("dismiss")}</span>
             <X aria-hidden="true" className="size-5" />

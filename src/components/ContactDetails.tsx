@@ -14,19 +14,19 @@ const icons = {
 } as const;
 
 const iconColors = {
-  pink: "text-boliviana-pink",
-  navy: "text-boliviana-navy",
-  purple: "text-boliviana-purple",
+  chili: "text-boliviana-chili",
+  ink: "text-boliviana-ink",
+  forest: "text-boliviana-forest",
 } as const;
 
 const underlineColors = {
-  pink: "decoration-boliviana-pink",
-  navy: "decoration-boliviana-navy",
-  purple: "decoration-boliviana-purple",
+  chili: "decoration-boliviana-chili",
+  ink: "decoration-boliviana-ink",
+  forest: "decoration-boliviana-forest",
 } as const;
 
 const linkClass =
-  "text-boliviana-navy focus-visible:outline-boliviana-pink rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2";
+  "text-boliviana-ink focus-visible:outline-boliviana-chili rounded-control text-sm font-medium underline decoration-1 underline-offset-4 outline-offset-2 focus-visible:outline-2";
 
 function ContactRow({
   icon: Icon,
@@ -39,9 +39,9 @@ function ContactRow({
     <div className="flex items-start gap-3">
       <Icon
         aria-hidden="true"
-        className="text-boliviana-pink mt-0.5 size-5 shrink-0"
+        className="text-boliviana-chili mt-0.5 size-5 shrink-0"
       />
-      <div className="text-boliviana-navy/90">{children}</div>
+      <div className="text-boliviana-ink/90">{children}</div>
     </div>
   );
 }
@@ -68,14 +68,14 @@ function PrimaryContact() {
 
       <ContactRow icon={Clock}>
         <p className="font-medium">{tHours("title")}</p>
-        <OpeningHoursList className="text-boliviana-navy/70 mt-1 space-y-0.5 text-sm" />
+        <OpeningHoursList className="text-boliviana-ink/70 mt-1 space-y-0.5 text-sm" />
       </ContactRow>
 
       <ContactRow icon={Phone}>
         <a href={`tel:${siteConfig.phone.href}`} className={linkClass}>
           {t("call")}
         </a>
-        <span className="text-boliviana-navy/40 mx-2">·</span>
+        <span className="text-boliviana-ink/40 mx-2">·</span>
         <a
           href={whatsappHref}
           target="_blank"
@@ -84,7 +84,7 @@ function PrimaryContact() {
         >
           WhatsApp
         </a>
-        <p className="text-boliviana-navy/60 mt-0.5 text-sm">
+        <p className="text-boliviana-ink/60 mt-0.5 text-sm">
           {siteConfig.phone.display}
         </p>
       </ContactRow>
@@ -104,7 +104,7 @@ function PrimaryContact() {
         >
           Instagram
         </a>
-        <span className="text-boliviana-navy/40 mx-2">·</span>
+        <span className="text-boliviana-ink/40 mx-2">·</span>
         <a
           href={siteConfig.facebookUrl}
           target="_blank"
@@ -130,11 +130,11 @@ function BrandContactChapter({ brand }: { brand: PartnerBrand }) {
       />
       <div className="flex-1">
         <h3
-          className={`font-script decoration-3 underline-offset-4 ${underlineColors[brand.color]} text-boliviana-navy text-3xl font-semibold underline`}
+          className={`font-script decoration-3 underline-offset-4 ${underlineColors[brand.color]} text-boliviana-ink text-3xl font-semibold underline`}
         >
           {t("name")}
         </h3>
-        <p className="text-boliviana-navy/80 mt-1 max-w-xl">{t("blurb")}</p>
+        <p className="text-boliviana-ink/80 mt-1 max-w-xl">{t("blurb")}</p>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
           {brand.external.email && (
@@ -142,7 +142,7 @@ function BrandContactChapter({ brand }: { brand: PartnerBrand }) {
               <a href={`mailto:${brand.external.email}`} className={linkClass}>
                 {brand.external.email}
               </a>
-              <span className="text-boliviana-navy/40">·</span>
+              <span className="text-boliviana-ink/40">·</span>
             </>
           )}
           {brand.external.phone && (
@@ -153,7 +153,7 @@ function BrandContactChapter({ brand }: { brand: PartnerBrand }) {
               >
                 {brand.external.phone.display}
               </a>
-              <span className="text-boliviana-navy/40">·</span>
+              <span className="text-boliviana-ink/40">·</span>
             </>
           )}
           <a
@@ -166,7 +166,7 @@ function BrandContactChapter({ brand }: { brand: PartnerBrand }) {
           </a>
           {brand.external.facebookUrl && (
             <>
-              <span className="text-boliviana-navy/40">·</span>
+              <span className="text-boliviana-ink/40">·</span>
               <a
                 href={brand.external.facebookUrl}
                 target="_blank"
@@ -196,10 +196,10 @@ export function ContactDetails() {
       className="hero-tint flex flex-1 flex-col items-center rounded-t-[3rem] px-6 py-24 shadow-[0_12px_30px_-18px_rgba(28,21,82,0.3)] sm:rounded-t-[4rem] sm:px-10"
     >
       <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
-        <h1 className="text-boliviana-navy text-4xl font-semibold sm:text-5xl">
+        <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">
           {t("title")}
         </h1>
-        <p className="text-boliviana-navy/80 max-w-xl text-lg text-balance">
+        <p className="text-boliviana-ink/80 max-w-xl text-lg text-balance">
           {t("intro")}
         </p>
       </div>
@@ -217,15 +217,15 @@ export function ContactDetails() {
       />
 
       <div className="flex max-w-2xl flex-col items-center gap-2 text-center">
-        <h2 className="text-boliviana-navy text-2xl font-semibold">
+        <h2 className="text-boliviana-ink text-2xl font-semibold">
           {t("brandsHeading")}
         </h2>
-        <p className="text-boliviana-navy/70 max-w-xl text-balance">
+        <p className="text-boliviana-ink/70 max-w-xl text-balance">
           {t("brandsIntro")}
         </p>
       </div>
 
-      <div className="divide-boliviana-navy/10 w-full max-w-3xl divide-y">
+      <div className="divide-boliviana-ink/10 w-full max-w-3xl divide-y">
         {brandsToContact.map((brand) => (
           <BrandContactChapter key={brand.id} brand={brand} />
         ))}

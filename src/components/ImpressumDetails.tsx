@@ -11,8 +11,8 @@ function Section({
 }) {
   return (
     <div className="py-6">
-      <h2 className="text-boliviana-navy text-xl font-semibold">{heading}</h2>
-      <div className="text-boliviana-navy/80 mt-2 max-w-2xl space-y-2 text-sm leading-relaxed">
+      <h2 className="text-boliviana-ink text-xl font-semibold">{heading}</h2>
+      <div className="text-boliviana-ink/80 mt-2 max-w-2xl space-y-2 text-sm leading-relaxed">
         {children}
       </div>
     </div>
@@ -21,9 +21,7 @@ function Section({
 
 /** Marks a legally-required field we don't have real business data for yet — never fill with invented facts. */
 function Placeholder({ children }: { children: ReactNode }) {
-  return (
-    <p className="text-boliviana-orange text-sm font-medium">{children}</p>
-  );
+  return <p className="text-boliviana-plum text-sm font-medium">{children}</p>;
 }
 
 /**
@@ -47,10 +45,10 @@ export function ImpressumDetails() {
       className="hero-tint flex flex-1 flex-col items-center rounded-t-[3rem] px-6 py-24 shadow-[0_12px_30px_-18px_rgba(28,21,82,0.3)] sm:rounded-t-[4rem] sm:px-10"
     >
       <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
-        <h1 className="text-boliviana-navy text-4xl font-semibold sm:text-5xl">
+        <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">
           {t("title")}
         </h1>
-        <p className="text-boliviana-navy/80 max-w-xl text-lg text-balance">
+        <p className="text-boliviana-ink/80 max-w-xl text-lg text-balance">
           {t("intro")}
         </p>
       </div>
@@ -60,7 +58,7 @@ export function ImpressumDetails() {
         className="textile-stripe my-10 h-1.5 w-24 rounded-full"
       />
 
-      <div className="divide-boliviana-navy/10 w-full max-w-2xl divide-y">
+      <div className="divide-boliviana-ink/10 w-full max-w-2xl divide-y">
         <Section heading="Angaben gemäß § 5 DDG">
           <p>Boliviana</p>
           <p>{siteConfig.address.streetAddress}</p>
