@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { BrandJumpBar } from "@/components/BrandJumpBar";
 import { brandLook } from "@/components/HomeSections";
 import type { Locale } from "@/i18n/routing";
 import type { PartnerBrand } from "@/lib/brands";
@@ -160,7 +161,6 @@ function MenuSectionBlock({ section }: { section: MenuSection }) {
 /** Menu page: intro, a jump bar, then the full menu per partner brand (coffee → food → wine). */
 export function MenuBrands() {
   const t = useTranslations("menu");
-  const tBrands = useTranslations("about.brands");
 
   return (
     <main id="main-content" className="flex-1">
@@ -173,23 +173,7 @@ export function MenuBrands() {
         </div>
       </header>
 
-      <nav
-        aria-label={t("title")}
-        className="bg-boliviana-salt border-boliviana-ink/10 sticky top-18 z-30 border-b"
-      >
-        <ul className={`${wrap} flex gap-1.5 overflow-x-auto py-2.5`}>
-          {menuSections.map(({ id }) => (
-            <li key={id} className="shrink-0">
-              <a
-                href={`#${id}`}
-                className={`focus-visible:outline-boliviana-forest block rounded-full px-3 py-1.5 text-sm font-semibold text-white outline-offset-1 hover:opacity-90 focus-visible:outline-2 ${brandLook[id].tone}`}
-              >
-                {tBrands(`${id}.name`)}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <BrandJumpBar label={t("title")} />
 
       {menuSections.map((section) => (
         <MenuSectionBlock key={section.id} section={section} />

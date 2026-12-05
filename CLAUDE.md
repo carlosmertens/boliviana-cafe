@@ -54,7 +54,7 @@ This Next.js version has breaking changes from training-data-era Next.js — not
 
 Brand colors/fonts/radius are Tailwind v4 `@theme` tokens (`--color-boliviana-*`, `--font-sans`/`--font-script`, `--radius-control`) — taken from the food and its origins (redesign, week 49; the old brochure palette was retired), with Bricolage Grotesque + Instrument Sans. Use these tokens (`bg-boliviana-chili`, `rounded-control`, etc.) rather than introducing new colors or radii.
 
-**Non-home page background:** pages not yet redesigned (everything except the homepage, About, Menu and Events, which open with a forest block) use the `.hero-tint` utility (`globals.css`) on its `<main>`: two layered diagonal gradients over salt, with straight edges under the sticky salt header (no rounded top or shadow). See `PlaceholderMain.tsx`, `EventsList.tsx` and `AboutBrands.tsx`.
+**Non-home page background:** pages not yet redesigned (everything except the homepage, About, Menu, Events and Gallery, which open with a forest block) use the `.hero-tint` utility (`globals.css`) on its `<main>`: two layered diagonal gradients over salt, with straight edges under the sticky salt header (no rounded top or shadow). See `PlaceholderMain.tsx`, `EventsList.tsx` and `AboutBrands.tsx`.
 
 **Project rule:** keyboard-focus rings use `focus-visible:outline-boliviana-forest` on light surfaces, gold on forest, ink on gold and white on the footer — this is documented in a comment in `globals.css`. Any new interactive component follows it unless there's a documented contrast reason not to — check contrast against the actual background first.
 
