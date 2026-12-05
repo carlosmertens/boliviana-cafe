@@ -1,125 +1,108 @@
-import { Star, Sun, Moon } from "lucide-react";
+import Image from "next/image";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { brandLook } from "@/components/HomeSections";
 import type { Locale } from "@/i18n/routing";
-import { partnerBrands } from "@/lib/brands";
+import type { PartnerBrand } from "@/lib/brands";
+import { gallerySections } from "@/lib/gallery";
 import {
   menuSections,
-  type AllergenKey,
   type MenuCategory,
   type MenuItem,
   type MenuSection,
 } from "@/lib/menu";
 
-const icons = {
-  dieSeeleBoliviens: Star,
-  carayaCoffee: Sun,
-  miskisimi: Moon,
-} as const;
+// One photo per brand; no hands, no people.
+const photoIds: Record<PartnerBrand["id"], string> = {
+  carayaCoffee: "caraya-1",
+  dieSeeleBoliviens: "die-seele-1",
+  miskisimi: "miskisimi-8",
+};
 
-const iconColors = {
-  chili: "text-boliviana-chili",
-  ink: "text-boliviana-ink",
-  forest: "text-boliviana-forest",
-} as const;
+const wrap = "mx-auto max-w-7xl px-6 sm:px-10";
 
-const underlineColors = {
-  chili: "decoration-boliviana-chili",
-  ink: "decoration-boliviana-ink",
-  forest: "decoration-boliviana-forest",
-} as const;
-
-const brandById = Object.fromEntries(partnerBrands.map((b) => [b.id, b]));
-
-function PriceTag({ item }: { item: MenuItem }) {
+function useEuro() {
   const format = useFormatter();
-  const t = useTranslations("menu");
-  const currency = (value: number) =>
+  return (value: number) =>
     format.number(value, { style: "currency", currency: "EUR" });
-
-  if (item.priceGlass !== undefined && item.priceBottle !== undefined) {
-    return (
-      <span className="text-boliviana-ink/80 shrink-0 text-right text-sm font-medium">
-        {t("glass")} {currency(item.priceGlass)}
-        <br />
-        {t("bottle")} {currency(item.priceBottle)}
-      </span>
-    );
-  }
-
-  if (item.price === undefined) return null;
-
-  return (
-    <span className="text-boliviana-ink shrink-0 font-semibold">
-      {currency(item.price)}
-    </span>
-  );
 }
 
-function MenuItemRow({ item, locale }: { item: MenuItem; locale: Locale }) {
+function MenuItemRow({ item }: { item: MenuItem }) {
+  const locale = useLocale() as Locale;
   const t = useTranslations("menu");
   const tAllergens = useTranslations("menu.allergens");
+  const euro = useEuro();
+  const byGlass =
+    item.priceGlass !== undefined && item.priceBottle !== undefined;
 
   return (
-    <div className="py-3">
-      <div className="flex items-baseline justify-between gap-4">
-        <h4 className="text-boliviana-ink font-semibold">
-          {item.name[locale]}
-          {item.featured && (
+    <li className="py-3.5">
+      <div className="flex items-baseline gap-3">
+        <h4 className="text-lg font-semibold">{item.name[locale]}</h4>
+        {item.price !== undefined && (
+          <>
+            {/* Dotted leader, so the eye stays on the right price. */}
             <span
               aria-hidden="true"
-              className="text-boliviana-plum ml-1.5"
-              title={t("featured")}
-            >
-              ★
+              className="border-boliviana-ink/25 min-w-6 flex-1 border-b-2 border-dotted"
+            />
+            <span className="font-display shrink-0 font-semibold tabular-nums">
+              {euro(item.price)}
             </span>
-          )}
-        </h4>
-        <PriceTag item={item} />
+          </>
+        )}
       </div>
-      {item.featured && <span className="sr-only">{t("featured")}</span>}
+      {byGlass && (
+        <p className="font-display flex gap-4 font-semibold tabular-nums">
+          <span>
+            {t("glass")} {euro(item.priceGlass!)}
+          </span>
+          <span>
+            {t("bottle")} {euro(item.priceBottle!)}
+          </span>
+        </p>
+      )}
+      {item.featured && (
+        <p className="bg-boliviana-gold mt-1 inline-block rounded-full px-2.5 py-0.5 text-xs font-bold">
+          {t("featured")}
+        </p>
+      )}
       {item.subtitle && (
-        <p className="text-boliviana-ink/60 text-sm italic">
+        <p className="text-boliviana-ink/70 text-sm italic">
           {item.subtitle[locale]}
         </p>
       )}
       {item.description && (
-        <p className="text-boliviana-ink/80 mt-0.5 max-w-xl text-sm">
+        <p className="text-boliviana-ink/80 mt-1 max-w-xl text-sm leading-relaxed">
           {item.description[locale]}
         </p>
       )}
       {item.allergens && item.allergens.length > 0 && (
-        <p className="text-boliviana-ink/50 mt-1 text-xs">
-          {item.allergens
-            .map((key: AllergenKey) => tAllergens(key))
-            .join(" · ")}
+        <p className="text-boliviana-ink/70 mt-1 text-xs font-medium">
+          {item.allergens.map((key) => tAllergens(key)).join(" · ")}
         </p>
       )}
-    </div>
+    </li>
   );
 }
 
-function MenuCategoryBlock({
-  category,
-  locale,
-}: {
-  category: MenuCategory;
-  locale: Locale;
-}) {
+function MenuCategoryBlock({ category }: { category: MenuCategory }) {
+  const locale = useLocale() as Locale;
+
   return (
-    <div className="py-6">
-      <h3 className="text-boliviana-ink text-xl font-semibold">
+    <div>
+      <h3 className="font-display border-boliviana-ink border-b-2 pb-2 text-2xl font-bold">
         {category.title[locale]}
       </h3>
       {category.description && (
-        <p className="text-boliviana-ink/70 mt-1 max-w-2xl text-sm">
+        <p className="text-boliviana-ink/80 mt-3 max-w-xl text-sm leading-relaxed">
           {category.description[locale]}
         </p>
       )}
-      <div className="divide-boliviana-ink/10 mt-3 divide-y">
+      <ul className="mt-2">
         {category.items.map((item) => (
-          <MenuItemRow key={item.id} item={item} locale={locale} />
+          <MenuItemRow key={item.id} item={item} />
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -127,73 +110,90 @@ function MenuCategoryBlock({
 function MenuSectionBlock({ section }: { section: MenuSection }) {
   const locale = useLocale() as Locale;
   const t = useTranslations(`about.brands.${section.id}`);
-  const Icon = icons[section.id];
-  const color = brandById[section.id].color;
+  const photo = gallerySections
+    .flatMap((gallery) => gallery.photos)
+    .find((p) => p.id === photoIds[section.id]);
 
   return (
-    <section aria-labelledby={`menu-${section.id}`} className="py-10">
-      <div className="flex items-center gap-3">
-        <Icon
-          aria-hidden="true"
-          className={`size-8 shrink-0 ${iconColors[color]}`}
-        />
-        <h2
-          id={`menu-${section.id}`}
-          className={`font-script decoration-3 underline-offset-4 ${underlineColors[color]} text-boliviana-ink text-3xl font-semibold underline`}
-        >
-          {t("name")}
-        </h2>
+    <section
+      id={section.id}
+      aria-labelledby={`menu-${section.id}`}
+      className={`${wrap} grid scroll-mt-16 items-start gap-10 py-12 sm:py-16 lg:grid-cols-[22rem_1fr] lg:gap-16`}
+    >
+      {/* Stays beside its own items while they scroll past. */}
+      <div
+        className={`overflow-hidden rounded-3xl text-white lg:sticky lg:top-36 ${brandLook[section.id].tone}`}
+      >
+        {photo && (
+          <div className="relative aspect-[16/9] overflow-hidden lg:aspect-[4/3]">
+            <Image
+              src={photo.src}
+              alt={photo.alt[locale]}
+              fill
+              sizes="(min-width: 1024px) 352px, 100vw"
+              // miskisimi photos have Instagram's carousel arrows baked in.
+              className={`object-cover ${section.id === "miskisimi" ? "scale-125" : ""}`}
+            />
+          </div>
+        )}
+        <div className="p-6">
+          <p className="font-semibold text-white/90">{t("chapterLabel")}</p>
+          <h2
+            id={`menu-${section.id}`}
+            className="font-display text-3xl font-bold tracking-tight"
+          >
+            {t("name")}
+          </h2>
+          <p className="mt-2 text-sm text-white/90">{section.intro[locale]}</p>
+        </div>
       </div>
-      <p className="text-boliviana-ink/70 mt-2 max-w-2xl text-sm">
-        {section.intro[locale]}
-      </p>
 
-      <div className="divide-boliviana-ink/10 mt-2 divide-y">
+      <div className="space-y-12">
         {section.categories.map((category) => (
-          <MenuCategoryBlock
-            key={category.id}
-            category={category}
-            locale={locale}
-          />
+          <MenuCategoryBlock key={category.id} category={category} />
         ))}
       </div>
     </section>
   );
 }
 
-/** Menu page content: shared intro, then the full menu grouped by partner brand (coffee → food → wine), mirroring the About/Events page pattern. */
+/** Menu page: intro, a jump bar, then the full menu per partner brand (coffee → food → wine). */
 export function MenuBrands() {
   const t = useTranslations("menu");
+  const tBrands = useTranslations("about.brands");
 
   return (
-    <main
-      id="main-content"
-      className="hero-tint flex flex-1 flex-col items-center px-6 py-24 sm:px-10"
-    >
-      <div className="flex max-w-2xl flex-col items-center gap-4 text-center">
-        <h1 className="text-boliviana-ink text-4xl font-semibold sm:text-5xl">
-          {t("title")}
-        </h1>
-        <p className="text-boliviana-ink/80 max-w-xl text-lg text-balance">
-          {t("intro")}
-        </p>
-      </div>
+    <main id="main-content" className="flex-1">
+      <header className="bg-boliviana-forest text-boliviana-salt">
+        <div className={`${wrap} py-14 sm:py-20`}>
+          <h1 className="font-display text-5xl leading-[0.98] font-bold tracking-tight sm:text-7xl">
+            {t("title")}
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg text-balance">{t("intro")}</p>
+        </div>
+      </header>
 
-      <div
-        aria-hidden="true"
-        className="textile-stripe my-10 h-1.5 w-24 rounded-full"
-      />
+      <nav
+        aria-label={t("title")}
+        className="bg-boliviana-salt border-boliviana-ink/10 sticky top-18 z-30 border-b"
+      >
+        <ul className={`${wrap} flex gap-1.5 overflow-x-auto py-2.5`}>
+          {menuSections.map(({ id }) => (
+            <li key={id} className="shrink-0">
+              <a
+                href={`#${id}`}
+                className={`focus-visible:outline-boliviana-forest block rounded-full px-3 py-1.5 text-sm font-semibold text-white outline-offset-1 hover:opacity-90 focus-visible:outline-2 ${brandLook[id].tone}`}
+              >
+                {tBrands(`${id}.name`)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      <div className="divide-boliviana-ink/10 w-full max-w-3xl divide-y">
-        {menuSections.map((section) => (
-          <MenuSectionBlock key={section.id} section={section} />
-        ))}
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="textile-stripe mt-10 h-1.5 w-24 rounded-full"
-      />
+      {menuSections.map((section) => (
+        <MenuSectionBlock key={section.id} section={section} />
+      ))}
     </main>
   );
 }
